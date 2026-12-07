@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="skyB1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C9E7F0"/>
+      <stop offset="55%" stop-color="#F7EBD2"/>
+      <stop offset="100%" stop-color="#F5CCA0"/>
+    </linearGradient>
+    <linearGradient id="seaB1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3E8A9E"/>
+      <stop offset="55%" stop-color="#296A80"/>
+      <stop offset="100%" stop-color="#1E4E63"/>
+    </linearGradient>
+    <radialGradient id="sunB1" cx="76%" cy="28%" r="32%">
+      <stop offset="0%" stop-color="#FFF6C9" stop-opacity="0.96"/>
+      <stop offset="50%" stop-color="#F7C46C" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#F7C46C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#skyB1)"/>
+  <rect width="800" height="600" fill="url(#sunB1)"/>
+  <circle cx="615" cy="170" r="48" fill="#FFF3BD" opacity="0.92"/>
+
+  <!-- Soft clouds -->
+  <g fill="#FFFDF6" opacity="0.78">
+    <ellipse cx="150" cy="110" rx="70" ry="22"/>
+    <ellipse cx="200" cy="100" rx="45" ry="20"/>
+    <ellipse cx="440" cy="95" rx="60" ry="18"/>
+    <ellipse cx="485" cy="88" rx="38" ry="15"/>
+  </g>
+
+  <!-- Distant volcanic Cape Verde islands & terraced cliffs -->
+  <path d="M475 375 L545 270 L605 270 L660 320 L710 245 L770 295 L800 330 L800 390 L475 390 Z" fill="#A67F68" opacity="0.82"/>
+  <path d="M510 380 L575 305 L645 305 L695 345 L800 325 L800 395 L510 395 Z" fill="#8C634C"/>
+  <!-- Palm silhouettes on Cape Verde shore -->
+  <g stroke="#4B6642" stroke-width="3" fill="none">
+    <path d="M685 370 Q688 345 696 335"/>
+    <path d="M696 335 Q682 330 674 338"/>
+    <path d="M696 335 Q708 326 718 334"/>
+    <path d="M696 335 Q704 342 710 350"/>
+  </g>
+
+  <!-- Ocean -->
+  <rect x="0" y="372" width="800" height="228" fill="url(#seaB1)"/>
+  <!-- Sun reflection & gentle waves -->
+  <g stroke="#B8E4EE" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.55">
+    <path d="M40 420 Q85 408 130 420 T220 420"/>
+    <path d="M490 445 Q540 432 590 445 T690 445"/>
+    <path d="M120 515 Q175 500 230 515 T340 515"/>
+    <path d="M440 535 Q500 520 560 535 T680 535"/>
+  </g>
+  <g fill="#FCE6AE" opacity="0.35">
+    <ellipse cx="615" cy="400" rx="55" ry="6"/>
+    <ellipse cx="615" cy="422" rx="42" ry="5"/>
+    <ellipse cx="615" cy="446" rx="28" ry="4"/>
+  </g>
+
+  <!-- HMS Beagle wooden brigantine sailing proudly -->
+  <g transform="translate(135, 165)">
+    <!-- Hull shadow in water -->
+    <ellipse cx="180" cy="264" rx="135" ry="18" fill="#123847" opacity="0.5"/>
+
+    <!-- Masts -->
+    <line x1="145" y1="22" x2="145" y2="215" stroke="#5A3921" stroke-width="7" stroke-linecap="round"/>
+    <line x1="230" y1="44" x2="230" y2="215" stroke="#5A3921" stroke-width="6.5" stroke-linecap="round"/>
+    <!-- Bowsprit -->
+    <line x1="282" y1="205" x2="348" y2="176" stroke="#5A3921" stroke-width="5.5" stroke-linecap="round"/>
+
+    <!-- Rigging lines -->
+    <g stroke="#6E4E37" stroke-width="1.6" opacity="0.7">
+      <line x1="145" y1="30" x2="72" y2="205"/>
+      <line x1="145" y1="30" x2="230" y2="54"/>
+      <line x1="230" y1="54" x2="344" y2="177"/>
+      <line x1="230" y1="100" x2="320" y2="188"/>
+    </g>
+
+    <!-- Billowing warm cream sails -->
+    <!-- Main mast sails -->
+    <path d="M104 42 Q152 34 188 42 Q204 82 192 115 Q148 106 96 115 Q114 78 104 42 Z" fill="#FFF9EB" stroke="#8C6D4F" stroke-width="2.2"/>
+    <path d="M92 126 Q150 116 196 126 Q212 164 198 198 Q148 188 86 198 Q106 160 92 126 Z" fill="#FBF0D9" stroke="#8C6D4F" stroke-width="2.2"/>
+    <!-- Fore mast sails -->
+    <path d="M196 62 Q236 55 268 62 Q280 94 270 124 Q232 116 192 124 Q204 92 196 62 Z" fill="#FFF9EB" stroke="#8C6D4F" stroke-width="2.2"/>
+    <path d="M190 134 Q236 126 274 134 Q288 166 276 196 Q234 188 188 196 Q202 164 190 134 Z" fill="#FBF0D9" stroke="#8C6D4F" stroke-width="2.2"/>
+    <!-- Triangular jib sail -->
+    <path d="M236 62 Q298 118 338 174 Q288 176 266 172 Q264 118 236 62 Z" fill="#FFF7E4" stroke="#8C6D4F" stroke-width="2"/>
+
+    <!-- Red pennant flag at top -->
+    <path d="M145 22 Q168 15 186 24 Q168 32 145 30 Z" fill="#C95640"/>
+
+    <!-- Wooden hull -->
+    <path d="M68 202 L292 202 L274 252 Q180 264 92 252 Z" fill="#7D4C2D" stroke="#3D2212" stroke-width="2.8"/>
+    <path d="M74 216 L286 216 L282 230 L78 230 Z" fill="#E8C688"/>
+    <!-- Little portholes -->
+    <g fill="#3D2212">
+      <circle cx="118" cy="223" r="4"/>
+      <circle cx="148" cy="223" r="4"/>
+      <circle cx="178" cy="223" r="4"/>
+      <circle cx="208" cy="223" r="4"/>
+      <circle cx="238" cy="223" r="4"/>
+    </g>
+
+    <!-- Young naturalist Darwin silhouette on deck with spyglass -->
+    <circle cx="105" cy="182" r="8" fill="#E8B48A" stroke="#3D2212" stroke-width="1.8"/>
+    <path d="M96 177 Q105 167 114 177 Z" fill="#3B2B22"/>
+    <path d="M95 190 Q105 186 115 190 L118 202 L92 202 Z" fill="#385A73"/>
+    <line x1="112" y1="184" x2="128" y2="178" stroke="#C99A42" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- White foam around bow -->
+    <path d="M56 254 Q115 244 175 256 T310 250" fill="none" stroke="#FFFDF8" stroke-width="5" stroke-linecap="round" opacity="0.88"/>
+  </g>
+
+  <!-- Seabirds gliding in sky -->
+  <g stroke="#5C493A" stroke-width="2.4" fill="none" stroke-linecap="round">
+    <path d="M350 155 Q360 144 370 155 Q380 144 390 155"/>
+    <path d="M402 182 Q409 174 416 182 Q423 174 430 182"/>
+    <path d="M540 132 Q548 123 556 132 Q564 123 572 132"/>
+  </g>
+</svg>

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="skyB2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D9E8EC"/>
+      <stop offset="55%" stop-color="#F2DFBE"/>
+      <stop offset="100%" stop-color="#E7C291"/>
+    </linearGradient>
+    <linearGradient id="seaB2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4893A6"/>
+      <stop offset="100%" stop-color="#235C70"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#skyB2)"/>
+
+  <!-- Golden African Harmattan dust wind ribbons -->
+  <g fill="none" stroke="#DDA15E" stroke-linecap="round" opacity="0.65">
+    <path d="M20 110 Q180 75 340 120 T680 95" stroke-width="5" stroke-dasharray="18 10"/>
+    <path d="M60 165 Q230 135 410 175 T760 148" stroke-width="4" stroke-dasharray="14 10"/>
+  </g>
+
+  <!-- Magnifying bubble showing microscopic infusoria / dust particles from Africa -->
+  <g transform="translate(88, 56)">
+    <circle cx="92" cy="92" r="78" fill="#FFFDF6" stroke="#B68049" stroke-width="4"/>
+    <circle cx="92" cy="92" r="70" fill="#F9F1DF" stroke="#E0C59B" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <!-- Microscopic geometric silica shells & diatoms -->
+    <g stroke="#4E786E" stroke-width="2" fill="#9BC7BC" opacity="0.9">
+      <ellipse cx="64" cy="72" rx="18" ry="10" transform="rotate(-24 64 72)"/>
+      <line x1="50" y1="78" x2="78" y2="66" stroke="#365A52"/>
+      <circle cx="118" cy="76" r="15" fill="#E9B872" stroke="#8C5F29"/>
+      <circle cx="118" cy="76" r="7" fill="#FFF6DC" stroke="#8C5F29"/>
+      <polygon points="88,104 104,116 98,136 78,136 72,116" fill="#B5C99A" stroke="#536E3F"/>
+      <ellipse cx="132" cy="122" rx="14" ry="7" transform="rotate(30 132 122)" fill="#D98B72" stroke="#7A4131"/>
+      <circle cx="52" cy="118" r="7" fill="#89B4C4" stroke="#3B6273"/>
+    </g>
+    <!-- Tiny golden dust specks -->
+    <g fill="#D49A4A">
+      <circle cx="94" cy="54" r="3"/>
+      <circle cx="48" cy="94" r="2.5"/>
+      <circle cx="144" cy="96" r="3"/>
+      <circle cx="114" cy="144" r="2.5"/>
+    </g>
+  </g>
+
+  <!-- Dramatic Cape Verde coastal cliff showing geological strata! -->
+  <g>
+    <!-- Top ancient basalt lava flow -->
+    <path d="M295 255 L800 225 L800 318 L280 330 Q268 285 295 255 Z" fill="#4B4340" stroke="#2B2523" stroke-width="2.5"/>
+    <!-- Basalt column cracks -->
+    <g stroke="#342E2C" stroke-width="2" opacity="0.65">
+      <line x1="360" y1="252" x2="352" y2="326"/>
+      <line x1="440" y1="246" x2="434" y2="324"/>
+      <line x1="540" y1="240" x2="536" y2="321"/>
+      <line x1="650" y1="234" x2="646" y2="319"/>
+      <line x1="740" y1="229" x2="738" y2="318"/>
+    </g>
+
+    <!-- Famous horizontal WHITE FOSSIL SHELL STRIPE 14m above the sea -->
+    <path d="M274 330 L800 318 L800 368 L264 380 Z" fill="#FBF5E6" stroke="#B7A484" stroke-width="2.5"/>
+    <!-- Embedded seashells inside the white chalk/limestone layer -->
+    <g stroke="#8E7555" stroke-width="1.8" fill="#E8D8BA">
+      <path d="M320 356 Q332 338 344 356 Q332 364 320 356 Z"/>
+      <circle cx="410" cy="348" r="10"/>
+      <path d="M405 348 Q410 341 415 348 Q410 354 407 351" fill="none"/>
+      <path d="M490 352 Q504 334 518 352 Q504 360 490 352 Z"/>
+      <circle cx="595" cy="344" r="9"/>
+      <path d="M675 348 Q688 331 701 348 Q688 356 675 348 Z"/>
+      <circle cx="752" cy="342" r="8"/>
+    </g>
+
+    <!-- Lower older volcanic bedrock -->
+    <path d="M264 380 L800 368 L800 475 L235 480 Z" fill="#6F594C" stroke="#3D2F27" stroke-width="2.5"/>
+  </g>
+
+  <!-- Ocean waves lapping below the cliff -->
+  <path d="M0 455 Q200 440 420 460 T800 452 L800 600 L0 600 Z" fill="url(#seaB2)"/>
+  <path d="M220 474 Q360 462 520 478 T800 472" fill="none" stroke="#F8F5EC" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- Small exploratory boat & Darwin studying the white shell stripe with magnifying glass -->
+  <g transform="translate(82, 435)">
+    <path d="M10 42 L152 42 L134 72 Q80 80 28 72 Z" fill="#8B5634" stroke="#422614" stroke-width="2.5"/>
+    <!-- Naturalist standing carefully pointing at white stripe -->
+    <circle cx="88" cy="10" r="13" fill="#E8B288" stroke="#4D2F1E" stroke-width="2"/>
+    <path d="M74 4 Q88 -9 102 4 Z" fill="#46352B"/>
+    <path d="M72 24 Q88 18 104 24 L108 44 L68 44 Z" fill="#446C7C" stroke="#253E47" stroke-width="2"/>
+    <!-- Pointing arm -->
+    <line x1="104" y1="28" x2="145" y2="12" stroke="#446C7C" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="148" cy="10" r="5" fill="#E8B288"/>
+  </g>
+</svg>

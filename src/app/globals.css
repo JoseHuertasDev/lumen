@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+@theme {
+  /* InspoAI Warm Organic + Lumen Editorial Tokens */
+  --color-paper: #fbf7f0;
+  --color-page: #fffdf9;
+  --color-raised: #f3ebdd;
+  --color-line: #e7dcc8;
+  --color-line-strong: #d9c6a6;
+
+  --color-ink: #2d2a24;
+  --color-ink-soft: #6b6356;
+
+  --color-terracotta: #b54e35;
+  --color-terracotta-deep: #963e28;
+
+  --color-lumen: #e2a63b;
+  --color-lumen-soft: #fbefd3;
+
+  --color-sage: #5f7a5a;
+  --color-sage-deep: #355235;
+  --color-sage-soft: #edf3ec;
+
+  --color-wax: #a8402e;
+  --color-wax-soft: #fbeee9;
+
+  --color-slate-warm: #eef2f0;
+  --color-slate-warm-ink: #3f6478;
+
+  --shadow-paper: 0 1px 2px rgb(45 42 36 / 0.04), 0 8px 24px -10px rgb(74 52 32 / 0.1);
+  --shadow-lift: 0 2px 6px rgb(45 42 36 / 0.06), 0 18px 38px -14px rgb(74 52 32 / 0.16);
+}
+
+:root {
+  --paper-bg: #fbf7f0;
+  --page-bg: #fffdf9;
+  --ink: #2d2a24;
+  --ink-muted: #6b6356;
+  --border-warm: #e7dcc8;
+  --accent-terracotta: #b54e35;
+  --accent-lumen: #e2a63b;
+  --accent-sage: #5f7a5a;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+  background-image:
+    radial-gradient(120% 55% at 50% -10%, rgb(255 236 190 / 0.52), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .22 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-attachment: fixed;
+}
+
+.font-storybook {
+  font-family: "Fraunces", "Iowan Old Style", Georgia, serif;
+}
+
+.font-early-reader {
+  font-family: "Nunito", ui-rounded, "DM Sans", system-ui, sans-serif;
+}
+
+.font-mono-lumen {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Fine editorial icon stroke weight */
+svg.lucide {
+  stroke-width: 1.75;
+}
+
+/* Global warm Lumen focus ring */
+:where(button, a, [role="button"], input, textarea):focus-visible {
+  outline: 2px solid var(--color-lumen);
+  outline-offset: 2px;
+}
+
+/* Luminous brand emblem */
+.lumen-glow {
+  background: radial-gradient(circle at 30% 25%, #e8b860, #b54e35 72%);
+  box-shadow:
+    0 0 0 1px rgb(226 166 59 / 0.35),
+    0 6px 18px -4px rgb(226 166 59 / 0.52);
+}
+
+/* Printed-ink tactile primary button */
+.btn-ink-primary {
+  background-color: var(--color-terracotta);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    0 1px 0 #7e3320,
+    0 6px 14px -6px rgb(150 62 40 / 0.48);
+  transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+.btn-ink-primary:hover:not(:disabled) {
+  background-color: var(--color-terracotta-deep);
+}
+
+.btn-ink-primary:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.16);
+}
+
+/* Small-caps editorial eyebrow */
+.eyebrow-caps {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+}
+
+/* Oldstyle book page numbers */
+.oldstyle-nums {
+  font-variant-numeric: oldstyle-nums;
+}
+
+/* Illuminated glossary highlight — Lumen turned into interaction */
+.lumen-term {
+  font-weight: 600;
+  color: var(--color-ink);
+  background: linear-gradient(rgb(226 166 59 / 0.38), rgb(226 166 59 / 0.38)) 0 88% / 100% 0.42em no-repeat;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 0 0.1em;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background-size 0.22s ease, color 0.15s ease;
+}
+
+.lumen-term:hover,
+.lumen-term[aria-pressed="true"] {
+  background-size: 100% 100%;
+}
+
+/* Editorial drop cap for the opening paragraph of each story page */
+.editorial-reading p {
+  text-wrap: pretty;
+  hyphens: auto;
+}
+
+.editorial-reading p:first-child::first-letter {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+  font-size: 3.05em;
+  line-height: 0.84;
+  float: left;
+  margin: 0.07em 0.1em 0 0;
+  color: var(--color-terracotta);
+}
+
+/* Stacked paper edge + warm book elevation */
+.book-shadow {
+  box-shadow:
+    0 1px 0 #f4ecdd,
+    0 2px 0 #e9dcc5,
+    0 3px 0 #f4ecdd,
+    0 4px 0 #e2d3b8,
+    0 22px 46px -18px rgb(74 52 32 / 0.2),
+    0 4px 12px -2px rgb(74 52 32 / 0.08),
+    inset 0 1px 0 rgb(255 255 255 / 0.9);
+}
+
+.book-spine {
+  background: linear-gradient(
+    90deg,
+    rgb(120 88 54 / 0) 0%,
+    rgb(120 88 54 / 0.08) 48%,
+    rgb(92 65 38 / 0.14) 50%,
+    rgb(120 88 54 / 0.06) 53%,
+    rgb(120 88 54 / 0) 100%
+  );
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-break {
+    page-break-after: always;
+    break-after: page;
+  }
+}
+
+.print-only {
+  display: none;
+}

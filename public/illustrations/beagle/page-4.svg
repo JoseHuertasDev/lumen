@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="skyB4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B9DFEC"/>
+      <stop offset="70%" stop-color="#EBF5F5"/>
+      <stop offset="100%" stop-color="#F7E8CF"/>
+    </linearGradient>
+    <linearGradient id="seaB4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2D7894"/>
+      <stop offset="100%" stop-color="#194961"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#skyB4)"/>
+  <circle cx="135" cy="95" r="38" fill="#FFF3C2" opacity="0.9"/>
+
+  <!-- Deep Atlantic Ocean -->
+  <rect x="0" y="388" width="800" height="212" fill="url(#seaB4)"/>
+  <g stroke="#8FD0DE" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.45">
+    <path d="M30 445 Q80 433 130 445 T230 445"/>
+    <path d="M560 470 Q620 456 680 470 T780 470"/>
+    <path d="M180 535 Q250 520 320 535 T460 535"/>
+  </g>
+
+  <!-- St. Paul's Rocks: bright white rocky islet rising abruptly from the ocean -->
+  <path d="M150 432 L235 280 L345 250 L445 205 L535 270 L615 310 L655 432 Z" fill="#E8E1D3" stroke="#7A7065" stroke-width="3"/>
+  <path d="M210 432 L290 315 L410 295 L515 330 L595 432 Z" fill="#FBF8F0"/>
+  <path d="M150 432 Q400 456 655 432" fill="#D4C9B8" stroke="#7A7065" stroke-width="2.5"/>
+  <!-- White waves splashing rocks -->
+  <path d="M135 435 Q210 422 290 438 T460 440 T670 434" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.88"/>
+
+  <!-- Friendly Seabird (Sula booby) guarding seaweed nest -->
+  <g transform="translate(275, 225)">
+    <!-- Seaweed nest -->
+    <ellipse cx="48" cy="108" rx="46" ry="14" fill="#6D8B58" stroke="#3F5631" stroke-width="2.2"/>
+    <!-- Two little eggs -->
+    <ellipse cx="38" cy="100" rx="10" ry="7" fill="#FFFDF7" stroke="#A69C8E" stroke-width="1.6"/>
+    <ellipse cx="58" cy="101" rx="10" ry="7" fill="#FFFDF7" stroke="#A69C8E" stroke-width="1.6"/>
+    <!-- Bird body -->
+    <ellipse cx="44" cy="70" rx="34" ry="22" fill="#7D5A44" stroke="#3E2A1E" stroke-width="2.4"/>
+    <ellipse cx="46" cy="78" rx="22" ry="13" fill="#FFFDF8"/>
+    <!-- Bird head & long yellow beak -->
+    <circle cx="72" cy="48" r="16" fill="#7D5A44" stroke="#3E2A1E" stroke-width="2.4"/>
+    <polygon points="84,44 114,50 84,56" fill="#E8B84B" stroke="#7A5B18" stroke-width="2"/>
+    <circle cx="76" cy="45" r="3" fill="#1E1410"/>
+    <circle cx="77" cy="44" r="1" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Cheeky Red Rock Crab (Grapsus) sneaking up with a little flying fish! -->
+  <g transform="translate(462, 332)">
+    <!-- Little silver fish in claw -->
+    <ellipse cx="26" cy="14" rx="18" ry="7" fill="#9EC9D8" stroke="#3B5D6B" stroke-width="1.8"/>
+    <polygon points="42,14 54,7 54,21" fill="#9EC9D8" stroke="#3B5D6B" stroke-width="1.8"/>
+    <!-- Crab legs -->
+    <g stroke="#8F2D21" stroke-width="4" stroke-linecap="round" fill="none">
+      <path d="M22 46 L4 58"/>
+      <path d="M26 54 L8 68"/>
+      <path d="M74 46 L94 58"/>
+      <path d="M70 54 L90 68"/>
+    </g>
+    <!-- Claws -->
+    <path d="M24 38 Q12 24 22 16" fill="none" stroke="#C94B38" stroke-width="7" stroke-linecap="round"/>
+    <path d="M72 38 Q86 24 78 14" fill="none" stroke="#C94B38" stroke-width="7" stroke-linecap="round"/>
+    <!-- Crab shell -->
+    <ellipse cx="48" cy="48" rx="28" ry="18" fill="#D4533E" stroke="#7A2417" stroke-width="2.4"/>
+    <!-- Cute stalk eyes -->
+    <line x1="38" y1="34" x2="36" y2="24" stroke="#7A2417" stroke-width="2.5"/>
+    <line x1="58" y1="34" x2="60" y2="24" stroke="#7A2417" stroke-width="2.5"/>
+    <circle cx="36" cy="23" r="4" fill="#FFFDF8" stroke="#7A2417" stroke-width="1.5"/>
+    <circle cx="60" cy="23" r="4" fill="#FFFDF8" stroke="#7A2417" stroke-width="1.5"/>
+    <circle cx="36" cy="23" r="2" fill="#1E1410"/>
+    <circle cx="60" cy="23" r="2" fill="#1E1410"/>
+  </g>
+
+  <!-- Magnifying inset bubbles: the REAL first colonists — Spider & Beetle! -->
+  <g transform="translate(555, 62)">
+    <circle cx="90" cy="90" r="76" fill="#FFFDF7" stroke="#C98A49" stroke-width="4" stroke-dasharray="7 5"/>
+    <!-- Cute friendly explorer spider -->
+    <g transform="translate(36, 48)">
+      <g stroke="#543F34" stroke-width="2.4" fill="none" stroke-linecap="round">
+        <path d="M22 24 Q6 10 2 20"/>
+        <path d="M22 30 Q4 26 2 38"/>
+        <path d="M24 36 Q8 44 6 54"/>
+        <path d="M44 24 Q60 10 64 20"/>
+        <path d="M44 30 Q62 26 64 38"/>
+        <path d="M42 36 Q58 44 60 54"/>
+      </g>
+      <circle cx="33" cy="38" r="14" fill="#8C654C" stroke="#3F2B1E" stroke-width="2"/>
+      <circle cx="33" cy="22" r="9" fill="#704E3A" stroke="#3F2B1E" stroke-width="2"/>
+      <circle cx="30" cy="20" r="2" fill="#FFFDF8"/>
+      <circle cx="36" cy="20" r="2" fill="#FFFDF8"/>
+    </g>
+    <!-- Cute shiny beetle -->
+    <g transform="translate(96, 86)">
+      <ellipse cx="22" cy="24" rx="14" ry="18" fill="#467A6E" stroke="#22423B" stroke-width="2.2"/>
+      <line x1="22" y1="8" x2="22" y2="42" stroke="#22423B" stroke-width="2"/>
+      <circle cx="22" cy="6" r="7" fill="#2E564D" stroke="#22423B" stroke-width="2"/>
+      <path d="M18 1 Q12 -6 10 -2" fill="none" stroke="#22423B" stroke-width="2" stroke-linecap="round"/>
+      <path d="M26 1 Q32 -6 34 -2" fill="none" stroke="#22423B" stroke-width="2" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- Flying seabirds -->
+  <g stroke="#5E4D40" stroke-width="2.5" fill="none" stroke-linecap="round">
+    <path d="M205 150 Q218 136 231 150 Q244 136 257 150"/>
+    <path d="M360 112 Q370 100 380 112 Q390 100 400 112"/>
+  </g>
+</svg>
