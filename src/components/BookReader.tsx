@@ -10,6 +10,7 @@ import {
   Volume2,
   VolumeX,
   BookMarked,
+  BookDown,
   Printer,
   Lightbulb,
   CheckCircle2,
@@ -28,6 +29,7 @@ import {
   type GlossaryTerm,
 } from "@/types/book";
 import { GlossaryText } from "./GlossaryText";
+import { downloadChapterEpub } from "@/lib/epub";
 
 interface BookReaderProps {
   chapter: AdaptedChapter;
@@ -68,6 +70,8 @@ export function BookReader({
   const [selectedAnswers, setSelectedAnswers] = useState<Record<string, number>>({});
   const [illustrateError, setIllustrateError] = useState<string | null>(null);
   const [elapsedSec, setElapsedSec] = useState(0);
+  const [isExportingEpub, setIsExportingEpub] = useState(false);
+  const [epubError, setEpubError] = useState<string | null>(null);
 
   const totalSpreads = chapter.pages.length + 1; // story pages + finale
   const isFinale = pageIndex >= chapter.pages.length;
@@ -97,6 +101,10 @@ export function BookReader({
   useEffect(() => {
     onPageChange?.(chapter.id, pageIndex);
   }, [chapter.id, pageIndex, onPageChange]);
+
+  useEffect(() => {
+    setEpubError(null);
+  }, [chapter.id]);
 
   const stopSpeech = useCallback(() => {
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
@@ -180,6 +188,23 @@ export function BookReader({
       setIllustrateError(
         err instanceof Error ? err.message : "No se pudo generar la ilustración."
       );
+    }
+  };
+
+  const handleDownloadEpub = async () => {
+    if (isExportingEpub) return;
+    setEpubError(null);
+    setIsExportingEpub(true);
+    try {
+      await downloadChapterEpub(chapter);
+    } catch (err) {
+      setEpubError(
+        err instanceof Error
+          ? err.message
+          : "No se pudo generar el archivo EPUB."
+      );
+    } finally {
+      setIsExportingEpub(false);
     }
   };
 
@@ -274,6 +299,24 @@ export function BookReader({
 
           <button
             type="button"
+            onClick={handleDownloadEpub}
+            disabled={isExportingEpub}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-paper px-3 py-2 text-xs font-semibold text-ink transition hover:bg-raised disabled:cursor-not-allowed disabled:opacity-60"
+            title="Descargar capítulo en formato EPUB para e-readers y tablets"
+            aria-busy={isExportingEpub}
+          >
+            {isExportingEpub ? (
+              <Loader2 className="h-4 w-4 animate-spin text-terracotta" />
+            ) : (
+              <BookDown className="h-4 w-4 text-terracotta" />
+            )}
+            <span className="hidden md:inline">
+              {isExportingEpub ? "Generando EPUB…" : "Descargar EPUB"}
+            </span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => window.print()}
             className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-paper px-3 py-2 text-xs font-semibold text-ink transition hover:bg-raised"
             title="Imprimir o guardar como PDF"
@@ -283,6 +326,24 @@ export function BookReader({
           </button>
         </div>
       </div>
+
+      {/* Non-intrusive EPUB export error banner */}
+      {epubError && (
+        <div
+          role="alert"
+          className="no-print mb-5 flex items-center justify-between gap-3 rounded-xl border border-wax/20 bg-wax-soft px-4 py-2.5 text-xs font-semibold text-wax"
+        >
+          <span>{epubError}</span>
+          <button
+            type="button"
+            onClick={() => setEpubError(null)}
+            className="rounded-full p-1 text-wax/80 transition hover:bg-wax/10 hover:text-wax"
+            aria-label="Cerrar aviso de error"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      )}
 
       {/* Loading overlay when re-adapting age */}
       {isSwitchingAge && (
