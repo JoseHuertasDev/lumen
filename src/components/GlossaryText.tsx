@@ -2,6 +2,7 @@
 
 import React from "react";
 import type { GlossaryTerm } from "@/types/book";
+import { useLocale } from "./LocaleProvider";
 
 interface GlossaryTextProps {
   text: string;
@@ -20,6 +21,8 @@ export function GlossaryText({
   activeTerm,
   onSelectTerm,
 }: GlossaryTextProps) {
+  const { t } = useLocale();
+
   if (!glossary.length) {
     return <>{text}</>;
   }
@@ -54,7 +57,7 @@ export function GlossaryText({
             aria-pressed={isActive}
             onClick={() => onSelectTerm(matched)}
             className="lumen-term inline"
-            title={`Tocá para ver qué significa "${matched.term}"`}
+            title={t.glossary.termTooltip(matched.term)}
           >
             {part}
           </button>

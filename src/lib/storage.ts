@@ -1,4 +1,4 @@
-import type { AdaptedChapter, AiProvider } from "@/types/book";
+import type { AdaptedChapter, AiProvider, Locale } from "@/types/book";
 
 const DB_NAME = "lumen-db";
 const LEGACY_DB_NAME = "ciencia-chica-db";
@@ -13,6 +13,8 @@ const LEGACY_PROVIDER_STORAGE = "ciencia-chica-ai-provider";
 
 const PROGRESS_STORAGE = "lumen-progress";
 const LEGACY_PROGRESS_STORAGE = "ciencia-chica-progress";
+
+const LOCALE_STORAGE = "lumen-locale";
 
 function openDb(dbName = DB_NAME): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
@@ -243,4 +245,16 @@ export function clearReadingProgress(chapterId: string): void {
   } catch {
     // ignore
   }
+}
+
+export function getStoredLocale(): Locale | null {
+  if (typeof window === "undefined") return null;
+  const val = localStorage.getItem(LOCALE_STORAGE);
+  if (val === "es" || val === "en" || val === "pt") return val;
+  return null;
+}
+
+export function setStoredLocale(locale: Locale): void {
+  if (typeof window === "undefined") return;
+  localStorage.setItem(LOCALE_STORAGE, locale);
 }

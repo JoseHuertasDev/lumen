@@ -21,11 +21,16 @@ import {
   Bookmark,
 } from "lucide-react";
 import {
-  AGE_GROUP_META,
   type AdaptedChapter,
   type AgeGroup,
   type AiProvider,
 } from "@/types/book";
+import {
+  LOCALES,
+  LOCALE_META,
+  getAgeGroupMeta,
+} from "@/lib/i18n";
+import { useLocale } from "./LocaleProvider";
 import {
   DEMO_BEAGLE_CHAPTERS,
   DEMO_VARIANT_GROUP,
@@ -49,6 +54,7 @@ import { ApiKeyModal } from "./ApiKeyModal";
 type ActiveView = "library" | "adapt" | "reader";
 
 export function ScienceApp() {
+  const { locale, setLocale, t } = useLocale();
   const [view, setView] = useState<ActiveView>("library");
   const [savedChapters, setSavedChapters] = useState<AdaptedChapter[]>([]);
   const [activeChapter, setActiveChapter] = useState<AdaptedChapter | null>(
@@ -155,7 +161,7 @@ export function ScienceApp() {
 
         const data = await res.json();
         if (!res.ok) {
-          throw new Error(data.error || "No se pudo generar la ilustración.");
+          throw new Error(data.error || t.errors.illustrateError);
         }
 
         const imageUrl = data.imageUrl as string;
@@ -192,14 +198,14 @@ export function ScienceApp() {
         const msg =
           err instanceof Error
             ? err.message
-            : "No se pudo generar la ilustración.";
+            : t.errors.illustrateError;
         setPageErrors((prev) => ({ ...prev, [pageNumber]: msg }));
         throw err;
       } finally {
         setGeneratingPages((prev) => ({ ...prev, [pageNumber]: false }));
       }
     },
-    [apiKey, provider]
+    [apiKey, provider, t.errors.illustrateError]
   );
 
   const handleChapterCreated = async (
@@ -264,11 +270,12 @@ export function ScienceApp() {
           ageGroup: newAge,
           narrativeStyle: activeChapter.narrativeStyle,
           artStyle: activeChapter.artStyle,
+          language: activeChapter.language || locale,
         }),
       });
       const data = await res.json();
       if (!res.ok) {
-        throw new Error(data.error || "Error al re-adaptar.");
+        throw new Error(data.error || t.errors.reAdaptError);
       }
       const adapted = data.chapter as AdaptedChapter;
       await saveChapter(adapted);
@@ -320,61 +327,92 @@ export function ScienceApp() {
                 Lumen
               </span>
               <span className="font-storybook mt-0.5 block text-xs font-normal italic text-ink-soft">
-                Ciencia para mentes curiosas
+                {t.header.tagline}
               </span>
             </div>
           </button>
 
-          <nav className="flex items-center gap-1.5 sm:gap-2">
+          <nav className="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={() => setView("library")}
-              className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition sm:text-sm ${
+              title={t.header.library}
+              aria-label={t.header.library}
+              className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition sm:px-3.5 sm:text-sm ${
                 view === "library"
                   ? "bg-ink text-white"
                   : "text-ink-soft hover:bg-raised hover:text-ink"
               }`}
             >
               <Library className="h-4 w-4" />
-              Biblioteca
+              <span className="hidden sm:inline">
+                {t.header.library}
+              </span>
             </button>
             <button
               type="button"
               onClick={() => setView("adapt")}
-              className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition sm:text-sm ${
+              className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition sm:px-3.5 sm:text-sm ${
                 view === "adapt"
                   ? "btn-ink-primary"
                   : "border border-line-strong bg-lumen-soft/65 text-terracotta hover:bg-lumen-soft"
               }`}
             >
               <PlusCircle className="h-4 w-4" />
-              Adaptar libro
+              {t.header.adaptBook}
             </button>
             <button
               type="button"
               onClick={() => setApiModalOpen(true)}
-              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+              className={`inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-2 text-xs font-semibold transition sm:px-3 ${
                 isEngineReady
                   ? "border-sage/30 bg-sage-soft text-sage-deep hover:bg-sage/15"
                   : "border-line bg-page text-ink-soft hover:bg-raised hover:text-ink"
               }`}
-              title="Configurar motor de IA (Antigravity CLI o Gemini API)"
+              title={t.header.engineTooltip}
+              aria-label={t.header.engineTooltip}
             >
               {provider === "agy" ? (
                 <Terminal className="h-3.5 w-3.5" />
               ) : (
                 <KeyRound className="h-3.5 w-3.5" />
               )}
-              <span className="hidden sm:inline">
+              <span className="hidden md:inline">
                 {provider === "agy"
                   ? hasAgyCli
-                    ? "agy CLI listo"
-                    : "agy CLI"
+                    ? t.header.agyReady
+                    : t.header.agyCli
                   : isEngineReady
-                    ? "Gemini API"
-                    : "Motor IA"}
+                    ? t.header.geminiApi
+                    : t.header.aiEngine}
               </span>
             </button>
+
+            <div
+              className="inline-flex items-center rounded-xl border border-line bg-paper p-0.5"
+              role="group"
+              aria-label={t.header.languageSwitcherAria}
+            >
+              {LOCALES.map((loc) => {
+                const active = locale === loc;
+                return (
+                  <button
+                    key={loc}
+                    type="button"
+                    onClick={() => setLocale(loc)}
+                    aria-pressed={active}
+                    title={LOCALE_META[loc].nativeName}
+                    className={`rounded-lg px-2 py-1 text-[11px] font-bold tracking-wide transition sm:px-2.5 sm:text-xs ${
+                      active
+                        ? "bg-terracotta text-white shadow-xs"
+                        : "text-ink-soft hover:bg-raised hover:text-ink"
+                    }`}
+                  >
+                    {LOCALE_META[loc].code}
+                  </button>
+                );
+              })}
+            </div>
           </nav>
         </div>
       </header>
@@ -415,22 +453,21 @@ export function ScienceApp() {
             <div className="lg:col-span-6">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-lumen-soft px-3.5 py-1 text-xs font-semibold text-ink">
                 <Sparkles className="h-3.5 w-3.5 text-terracotta" />
-                Libros de ciencia adaptados con rigor y magia
+                {t.hero.badge}
               </span>
               <h1 className="font-storybook mt-3 text-balance text-4xl font-semibold leading-[1.12] tracking-[-0.015em] text-ink sm:text-5xl">
-                Grandes libros de ciencia, contados para chicos{" "}
-                <em className="font-normal italic text-terracotta">curiosos</em>
-                .
+                {t.hero.titleBefore}
+                <em className="font-normal italic text-terracotta">
+                  {t.hero.titleAccent}
+                </em>
+                {t.hero.titleAfter}
               </h1>
               <p className="mt-4 text-base leading-relaxed text-ink-soft sm:text-lg">
-                Agarrá cualquier capítulo de divulgación científica para adultos
-                —como{" "}
+                {t.hero.descriptionBefore}
                 <strong className="font-semibold text-ink">
-                  “El viaje del Beagle”
-                </strong>{" "}
-                de Charles Darwin— y convertilo en un libro ilustrado
-                interactivo según la edad, con glosario simple y preguntas para
-                pensar juntos.
+                  {t.hero.descriptionBook}
+                </strong>
+                {t.hero.descriptionAfter}
               </p>
 
               <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -439,7 +476,7 @@ export function ScienceApp() {
                   onClick={() => openChapter(featuredDemo)}
                   className="btn-ink-primary inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold"
                 >
-                  Leer Cap. 1 de “El viaje del Beagle”
+                  {t.hero.ctaReadDemo}
                   <ArrowRight className="h-4 w-4" />
                 </button>
                 <button
@@ -448,40 +485,42 @@ export function ScienceApp() {
                   className="inline-flex items-center gap-2 rounded-xl border border-line-strong bg-page px-5 py-3.5 text-sm font-semibold text-ink shadow-[var(--shadow-paper)] transition hover:bg-raised"
                 >
                   <PlusCircle className="h-4 w-4 text-terracotta" />
-                  Adaptar mi propio libro
+                  {t.hero.ctaAdaptOwn}
                 </button>
               </div>
             </div>
 
-            {/* Featured Interactive Book Card: El viaje del Beagle (Dominio Público) */}
+            {/* Featured Interactive Book Card: El viaje del Beagle (Public Domain) */}
             <div className="lg:col-span-6">
               <div className="book-shadow overflow-hidden rounded-[1.25rem] border border-line bg-page">
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-raised">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="/illustrations/beagle/page-1.svg"
-                    alt="Ilustración de portada de El viaje del Beagle de Charles Darwin"
+                    alt={t.featuredDemo.coverAlt}
                     className="h-full w-full object-cover"
                   />
                   <div className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-line/80 bg-page/95 px-3 py-1 text-xs font-semibold text-ink shadow-[var(--shadow-paper)] backdrop-blur-xs">
                     <Sparkle className="h-3.5 w-3.5 fill-lumen text-lumen" />
-                    Clásico en dominio público listo para leer
+                    {t.featuredDemo.badge}
                   </div>
                 </div>
 
                 <div className="p-6">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="eyebrow-caps text-xs text-terracotta">
-                      Charles Darwin (1839 · Dominio público)
+                      {t.featuredDemo.authorMeta}
                     </p>
                     <span className="inline-flex items-center gap-1 text-xs font-medium text-ink-soft">
                       <Clock className="h-3.5 w-3.5" />
-                      {featuredDemo.readingMinutes} min ·{" "}
-                      {featuredDemo.pages.length} páginas ilustradas
+                      {t.featuredDemo.readingMeta(
+                        featuredDemo.readingMinutes,
+                        featuredDemo.pages.length
+                      )}
                     </span>
                   </div>
                   <h2 className="font-storybook mt-1 text-2xl font-semibold tracking-[-0.015em] text-ink">
-                    El viaje del Beagle — Capítulo 1
+                    {t.featuredDemo.title}
                   </h2>
                   <p className="mt-2 text-sm leading-relaxed text-ink-soft">
                     {featuredDemo.summary}
@@ -490,7 +529,7 @@ export function ScienceApp() {
                   {/* Choose age right on the card */}
                   <div className="mt-4">
                     <p className="eyebrow-caps mb-2 text-xs text-ink-soft">
-                      Probá elegir la edad de lectura:
+                      {t.featuredDemo.chooseAgePrompt}
                     </p>
                     <div className="flex flex-wrap items-center gap-2">
                       {(["5-7", "8-10", "11-13"] as AgeGroup[]).map((age) => (
@@ -504,7 +543,7 @@ export function ScienceApp() {
                               : "border-line bg-paper text-ink hover:border-line-strong hover:bg-raised"
                           }`}
                         >
-                          {AGE_GROUP_META[age].shortLabel}
+                          {getAgeGroupMeta(locale, age).shortLabel}
                         </button>
                       ))}
                     </div>
@@ -514,11 +553,13 @@ export function ScienceApp() {
                     <div className="flex items-center gap-3 text-xs font-medium text-ink-soft">
                       <span className="inline-flex items-center gap-1">
                         <BookMarked className="h-3.5 w-3.5 text-terracotta" />
-                        {featuredDemo.glossary.length} términos
+                        {t.featuredDemo.termsCount(featuredDemo.glossary.length)}
                       </span>
                       <span className="inline-flex items-center gap-1">
                         <HelpCircle className="h-3.5 w-3.5 text-sage" />
-                        {featuredDemo.questions.length} preguntas
+                        {t.featuredDemo.questionsCount(
+                          featuredDemo.questions.length
+                        )}
                       </span>
                     </div>
                     <button
@@ -527,13 +568,15 @@ export function ScienceApp() {
                       className="inline-flex items-center gap-1.5 rounded-xl bg-ink px-4 py-2 text-xs font-semibold text-white transition hover:bg-ink/90"
                     >
                       {(readingProgress[featuredDemo.id] ?? 0) > 0
-                        ? `Continuar (${
-                            (readingProgress[featuredDemo.id] ?? 0) >=
-                            featuredDemo.pages.length
-                              ? "Preguntas"
-                              : `pág. ${(readingProgress[featuredDemo.id] ?? 0) + 1}`
-                          })`
-                        : `Abrir libro (${AGE_GROUP_META[selectedDemoAge].shortLabel})`}
+                        ? (readingProgress[featuredDemo.id] ?? 0) >=
+                          featuredDemo.pages.length
+                          ? t.featuredDemo.continueQuestions
+                          : t.featuredDemo.continuePage(
+                              (readingProgress[featuredDemo.id] ?? 0) + 1
+                            )
+                        : t.featuredDemo.openBook(
+                            getAgeGroupMeta(locale, selectedDemoAge).shortLabel
+                          )}
                       <ArrowRight className="h-3.5 w-3.5" />
                     </button>
                   </div>
@@ -547,18 +590,18 @@ export function ScienceApp() {
             {[
               {
                 icon: FileUp,
-                title: "Subí o pegá cualquier capítulo",
-                desc: "Compatible con PDF, EPUB, TXT o texto pegado. Detectamos capítulos automáticamente.",
+                title: t.howItWorks.uploadTitle,
+                desc: t.howItWorks.uploadDesc,
               },
               {
                 icon: SlidersHorizontal,
-                title: "Adaptación fiel por edad",
-                desc: "Cambiá entre 5–7, 8–10 o 11–13 años sin perder el rigor científico del libro original.",
+                title: t.howItWorks.ageTitle,
+                desc: t.howItWorks.ageDesc,
               },
               {
                 icon: Palette,
-                title: "Ilustraciones, glosario y voz",
-                desc: "Palabras científicas interactivas, preguntas curiosas, lectura en voz alta y versión imprimible.",
+                title: t.howItWorks.mediaTitle,
+                desc: t.howItWorks.mediaDesc,
               },
             ].map((item) => {
               const Icon = item.icon;
@@ -586,11 +629,10 @@ export function ScienceApp() {
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="font-storybook text-2xl font-semibold tracking-[-0.015em] text-ink">
-                  Tu biblioteca adaptada
+                  {t.library.heading}
                 </h2>
                 <p className="text-sm text-ink-soft">
-                  Los capítulos que adaptes quedan guardados en este navegador
-                  con sus ilustraciones y tu avance de lectura.
+                  {t.library.subheading}
                 </p>
               </div>
               <button
@@ -599,21 +641,21 @@ export function ScienceApp() {
                 className="inline-flex items-center gap-1.5 rounded-xl border border-line-strong bg-lumen-soft/65 px-4 py-2 text-xs font-semibold text-terracotta transition hover:bg-lumen-soft"
               >
                 <PlusCircle className="h-4 w-4" />
-                Nuevo capítulo
+                {t.library.newChapter}
               </button>
             </div>
 
             {savedChapters.length === 0 ? (
               <div className="rounded-[1.25rem] border border-dashed border-line-strong bg-page/75 p-8 text-center">
                 <p className="font-storybook text-lg font-semibold text-ink">
-                  Todavía no creaste adaptaciones propias
+                  {t.library.emptyTitle}
                 </p>
                 <p className="mx-auto mt-1 max-w-md text-sm text-ink-soft">
-                  Podés empezar leyendo el ejemplo ilustrado de{" "}
+                  {t.library.emptyDescBefore}
                   <strong className="font-semibold text-ink">
-                    El viaje del Beagle (Charles Darwin)
-                  </strong>{" "}
-                  arriba, o ir al estudio para cargar tu primer libro de ciencia.
+                    {t.library.emptyDescBook}
+                  </strong>
+                  {t.library.emptyDescAfter}
                 </p>
                 <button
                   type="button"
@@ -621,7 +663,7 @@ export function ScienceApp() {
                   className="btn-ink-primary mt-4 inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-semibold"
                 >
                   <Sparkles className="h-4 w-4" />
-                  Ir al estudio de adaptación
+                  {t.library.emptyCta}
                 </button>
               </div>
             ) : (
@@ -655,14 +697,22 @@ export function ScienceApp() {
                             />
                           </div>
                         )}
-                        <span className="absolute left-3 top-3 rounded-full border border-line/80 bg-page/95 px-2.5 py-1 text-[11px] font-semibold text-ink backdrop-blur-xs">
-                          {AGE_GROUP_META[ch.ageGroup].shortLabel}
-                        </span>
+                        <div className="absolute left-3 top-3 flex items-center gap-1.5">
+                          <span className="rounded-full border border-line/80 bg-page/95 px-2.5 py-1 text-[11px] font-semibold text-ink backdrop-blur-xs">
+                            {getAgeGroupMeta(locale, ch.ageGroup).shortLabel}
+                          </span>
+                          {ch.language && (
+                            <span className="rounded-full border border-line/80 bg-page/95 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-terracotta backdrop-blur-xs">
+                              {LOCALE_META[ch.language].code}
+                            </span>
+                          )}
+                        </div>
                         <button
                           type="button"
                           onClick={(e) => handleDeleteSavedChapter(e, ch.id)}
                           className="absolute right-3 top-3 rounded-full bg-page/90 p-1.5 text-ink-soft opacity-0 transition hover:bg-wax-soft hover:text-wax group-hover:opacity-100"
-                          title="Eliminar de la biblioteca"
+                          title={t.library.deleteTitle}
+                          aria-label={t.library.deleteAria}
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
@@ -685,22 +735,27 @@ export function ScienceApp() {
                               <>
                                 <CheckCircle2 className="h-3.5 w-3.5 text-sage" />
                                 <span className="text-sage-deep">
-                                  Completado ({ch.pages.length} págs.)
+                                  {t.library.completed(ch.pages.length)}
                                 </span>
                               </>
                             ) : isInProgress ? (
                               <>
                                 <Bookmark className="h-3.5 w-3.5 text-lumen" />
                                 <span>
-                                  Pág. {savedIdx + 1} de {ch.pages.length}
+                                  {t.library.pageProgress(
+                                    savedIdx + 1,
+                                    ch.pages.length
+                                  )}
                                 </span>
                               </>
                             ) : (
-                              `${ch.pages.length} páginas`
+                              t.library.pagesCount(ch.pages.length)
                             )}
                           </span>
                           <span className="font-semibold text-terracotta group-hover:underline">
-                            {savedIdx > 0 ? "Continuar →" : "Abrir →"}
+                            {savedIdx > 0
+                              ? t.library.continueAction
+                              : t.library.openAction}
                           </span>
                         </div>
                       </div>
