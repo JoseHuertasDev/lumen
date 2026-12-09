@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="nightVeniceG1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#132238"/>
+      <stop offset="55%" stop-color="#1E3A54"/>
+      <stop offset="100%" stop-color="#3A596D"/>
+    </linearGradient>
+    <radialGradient id="moonGlowG1" cx="76%" cy="22%" r="28%">
+      <stop offset="0%" stop-color="#FFF4C2" stop-opacity="0.88"/>
+      <stop offset="45%" stop-color="#E8C678" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#E8C678" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="canalG1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1A354D"/>
+      <stop offset="100%" stop-color="#0E1F30"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Deep starry Venetian night sky -->
+  <rect width="800" height="600" fill="url(#nightVeniceG1)"/>
+  <rect width="800" height="600" fill="url(#moonGlowG1)"/>
+
+  <!-- Twinkling stars & bright Jupiter -->
+  <g fill="#FFF7D6">
+    <circle cx="90" cy="78" r="2.2"/>
+    <circle cx="165" cy="52" r="3"/>
+    <circle cx="242" cy="112" r="2"/>
+    <circle cx="318" cy="64" r="2.5"/>
+    <circle cx="408" cy="88" r="2"/>
+    <circle cx="496" cy="54" r="3"/>
+    <circle cx="545" cy="128" r="2.2"/>
+    <circle cx="695" cy="80" r="2"/>
+    <circle cx="744" cy="146" r="2.5"/>
+    <circle cx="364" cy="158" r="1.8"/>
+  </g>
+  <!-- Bright Jupiter star with tiny golden halo -->
+  <g transform="translate(566, 98)">
+    <circle cx="0" cy="0" r="10" fill="#FFE08C" opacity="0.28"/>
+    <circle cx="0" cy="0" r="4.5" fill="#FFF2B8"/>
+    <circle cx="-13" cy="2" r="1.6" fill="#DCEEFF"/>
+    <circle cx="11" cy="-2" r="1.5" fill="#DCEEFF"/>
+    <circle cx="19" cy="-3" r="1.6" fill="#DCEEFF"/>
+  </g>
+
+  <!-- Glowing crescent Moon in upper right -->
+  <g transform="translate(612, 132)">
+    <circle cx="0" cy="0" r="46" fill="#FCE8A6"/>
+    <circle cx="18" cy="-8" r="40" fill="#182F47"/>
+    <!-- Tiny surface shadow marks -->
+    <circle cx="-22" cy="-12" r="5" fill="#D4B56C" opacity="0.65"/>
+    <circle cx="-28" cy="10" r="7" fill="#D4B56C" opacity="0.55"/>
+    <circle cx="-12" cy="24" r="4" fill="#D4B56C" opacity="0.6"/>
+  </g>
+
+  <!-- Distant Venetian silhouette: San Marco Campanile & dome across the lagoon -->
+  <path d="M415 470 L415 395 Q458 340 502 395 L502 470 Z" fill="#182C3F"/>
+  <rect x="454" y="346" width="8" height="22" fill="#182C3F"/>
+  <path d="M510 470 L510 412 L620 412 L620 470 Z" fill="#1B3247"/>
+  <!-- Campanile bell tower -->
+  <path d="M645 470 L645 312 L668 272 L691 312 L691 470 Z" fill="#16293B"/>
+  <path d="M698 470 L698 404 L800 404 L800 470 Z" fill="#1B3247"/>
+  <!-- Warm candlelit Venetian windows -->
+  <g fill="#F4C56A" opacity="0.8">
+    <rect x="534" y="430" width="8" height="12" rx="3"/>
+    <rect x="556" y="430" width="8" height="12" rx="3"/>
+    <rect x="582" y="430" width="8" height="12" rx="3"/>
+    <rect x="722" y="424" width="8" height="12" rx="3"/>
+    <rect x="748" y="424" width="8" height="12" rx="3"/>
+  </g>
+
+  <!-- Moonlit Venetian canal water -->
+  <rect x="0" y="468" width="800" height="132" fill="url(#canalG1)"/>
+  <g fill="#FCE6A6" opacity="0.32">
+    <ellipse cx="610" cy="496" rx="44" ry="5"/>
+    <ellipse cx="610" cy="516" rx="32" ry="4"/>
+    <ellipse cx="610" cy="536" rx="20" ry="3"/>
+  </g>
+
+  <!-- Warm terracotta & stone balcony on the left -->
+  <g>
+    <rect x="0" y="418" width="430" height="182" fill="#B87654" stroke="#5E3824" stroke-width="3"/>
+    <rect x="0" y="402" width="446" height="24" rx="4" fill="#E6D2B5" stroke="#7A5D42" stroke-width="2.5"/>
+    <!-- Classical stone balusters -->
+    <g fill="#D9C19E" stroke="#7A5D42" stroke-width="2">
+      <rect x="34" y="426" width="22" height="114" rx="8"/>
+      <rect x="92" y="426" width="22" height="114" rx="8"/>
+      <rect x="150" y="426" width="22" height="114" rx="8"/>
+      <rect x="208" y="426" width="22" height="114" rx="8"/>
+      <rect x="266" y="426" width="22" height="114" rx="8"/>
+      <rect x="324" y="426" width="22" height="114" rx="8"/>
+      <rect x="382" y="426" width="22" height="114" rx="8"/>
+    </g>
+  </g>
+
+  <!-- Galileo Galilei peering eagerly through his brass-and-leather telescope! -->
+  <g transform="translate(115, 190)">
+    <!-- Renaissance scholar dark burgundy robe & white collar -->
+    <path d="M54 114 Q108 94 152 126 L166 226 L36 226 Z" fill="#6E2E32" stroke="#361417" stroke-width="2.6"/>
+    <path d="M84 106 Q110 124 134 108 L128 130 Q108 136 88 128 Z" fill="#FFF7E8" stroke="#A6937A" stroke-width="1.8"/>
+    <!-- Head tilted up toward the stars, with warm beard -->
+    <circle cx="114" cy="72" r="32" fill="#EDBC96" stroke="#5A3924" stroke-width="2.4"/>
+    <path d="M86 64 Q92 36 120 40 Q138 42 142 60 Q124 52 104 54 Q92 56 86 64 Z" fill="#A69B8E"/>
+    <path d="M100 88 Q122 108 144 86 Q138 116 116 116 Q102 114 100 88 Z" fill="#A69B8E" stroke="#635B52" stroke-width="1.8"/>
+    <circle cx="128" cy="68" r="3.4" fill="#2A1D15"/>
+    <!-- Arms raising the long slender perspicillum telescope -->
+    <path d="M126 128 Q174 118 206 94" fill="none" stroke="#6E2E32" stroke-width="20" stroke-linecap="round"/>
+    <path d="M98 132 Q132 108 158 84" fill="none" stroke="#85393D" stroke-width="18" stroke-linecap="round"/>
+    <circle cx="158" cy="84" r="9" fill="#EDBC96" stroke="#5A3924" stroke-width="1.8"/>
+    <circle cx="208" cy="92" r="9" fill="#EDBC96" stroke="#5A3924" stroke-width="1.8"/>
+
+    <!-- Galileo's slender wooden & gilded brass telescope pointed right at the Moon -->
+    <g transform="rotate(-21 154 74)">
+      <rect x="134" y="64" width="218" height="18" rx="4" fill="#9E5E36" stroke="#472713" stroke-width="2.4"/>
+      <rect x="130" y="62" width="20" height="22" rx="3" fill="#D9A84A" stroke="#6E4E16" stroke-width="2"/>
+      <rect x="218" y="63" width="14" height="20" fill="#D9A84A" stroke="#6E4E16" stroke-width="1.8"/>
+      <rect x="336" y="60" width="24" height="26" rx="4" fill="#D9A84A" stroke="#6E4E16" stroke-width="2.2"/>
+      <ellipse cx="360" cy="73" rx="5" ry="12" fill="#BFE7F5" stroke="#6E4E16" stroke-width="1.8"/>
+    </g>
+  </g>
+</svg>

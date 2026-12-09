@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bgG4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#132238"/>
+      <stop offset="100%" stop-color="#0D1829"/>
+    </linearGradient>
+    <radialGradient id="jupGradG4" cx="38%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#FFF2CC"/>
+      <stop offset="48%" stop-color="#E6B66E"/>
+      <stop offset="100%" stop-color="#B06B3E"/>
+    </radialGradient>
+    <radialGradient id="jupHaloG4" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE699" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#FFE699" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bgG4)"/>
+
+  <!-- Four consecutive-night observation strips inspired by Galileo's Sidereus Nuncius (Jan 1610)! -->
+  <!-- Subtle warm parchment border frames for the 4 nights -->
+  <g fill="#162942" stroke="#D4A857" stroke-width="2" opacity="0.92">
+    <rect x="64" y="42" width="672" height="112" rx="18"/>
+    <rect x="64" y="176" width="672" height="112" rx="18"/>
+    <rect x="64" y="310" width="672" height="112" rx="18"/>
+    <rect x="64" y="444" width="672" height="112" rx="18"/>
+  </g>
+
+  <!-- Faint orbital plane guide lines across each night strip -->
+  <g stroke="#7FA8CC" stroke-width="1.5" stroke-dasharray="6 7" opacity="0.35">
+    <line x1="116" y1="98" x2="684" y2="98"/>
+    <line x1="116" y1="232" x2="684" y2="232"/>
+    <line x1="116" y1="366" x2="684" y2="366"/>
+    <line x1="116" y1="500" x2="684" y2="500"/>
+  </g>
+
+  <!-- Left night indicator crescent icons (1, 2, 3, 4 dots) -->
+  <g fill="#E6BE6C" opacity="0.85">
+    <circle cx="96" cy="98" r="4"/>
+    <circle cx="91" cy="232" r="4"/><circle cx="103" cy="232" r="4"/>
+    <circle cx="86" cy="366" r="4"/><circle cx="98" cy="366" r="4"/><circle cx="110" cy="366" r="4"/>
+    <circle cx="84" cy="494" r="3.6"/><circle cx="96" cy="494" r="3.6"/><circle cx="84" cy="506" r="3.6"/><circle cx="96" cy="506" r="3.6"/>
+  </g>
+
+  <!-- NIGHT 1: Two moons on left (east), one close on right, one far on right -->
+  <g transform="translate(400, 98)">
+    <circle cx="0" cy="0" r="44" fill="url(#jupHaloG4)"/>
+    <circle cx="0" cy="0" r="28" fill="url(#jupGradG4)" stroke="#8A522C" stroke-width="2"/>
+    <path d="M-25 -7 Q0 -11 25 -7" fill="none" stroke="#B86B40" stroke-width="4" opacity="0.7"/>
+    <path d="M-26 6 Q0 10 26 6" fill="none" stroke="#A65A34" stroke-width="4.5" opacity="0.72"/>
+    <!-- 4 Galilean moons -->
+    <circle cx="-178" cy="0" r="6" fill="#DCEEFF"/><circle cx="-178" cy="0" r="11" fill="#DCEEFF" opacity="0.22"/>
+    <circle cx="-94" cy="0" r="7" fill="#FFF2B8"/><circle cx="-94" cy="0" r="12" fill="#FFF2B8" opacity="0.25"/>
+    <circle cx="82" cy="0" r="6.5" fill="#F6D58E"/><circle cx="82" cy="0" r="11" fill="#F6D58E" opacity="0.24"/>
+    <circle cx="212" cy="0" r="5.5" fill="#C9E3F5"/><circle cx="212" cy="0" r="10" fill="#C9E3F5" opacity="0.2"/>
+  </g>
+
+  <!-- NIGHT 2: Three moons lined up on the right, one on the left! -->
+  <g transform="translate(400, 232)">
+    <circle cx="0" cy="0" r="44" fill="url(#jupHaloG4)"/>
+    <circle cx="0" cy="0" r="28" fill="url(#jupGradG4)" stroke="#8A522C" stroke-width="2"/>
+    <path d="M-25 -7 Q0 -11 25 -7" fill="none" stroke="#B86B40" stroke-width="4" opacity="0.7"/>
+    <path d="M-26 6 Q0 10 26 6" fill="none" stroke="#A65A34" stroke-width="4.5" opacity="0.72"/>
+    <circle cx="-126" cy="0" r="6" fill="#DCEEFF"/><circle cx="-126" cy="0" r="11" fill="#DCEEFF" opacity="0.22"/>
+    <circle cx="66" cy="0" r="6.5" fill="#F6D58E"/><circle cx="66" cy="0" r="11" fill="#F6D58E" opacity="0.24"/>
+    <circle cx="134" cy="0" r="7" fill="#FFF2B8"/><circle cx="134" cy="0" r="12" fill="#FFF2B8" opacity="0.25"/>
+    <circle cx="236" cy="0" r="5.5" fill="#C9E3F5"/><circle cx="236" cy="0" r="10" fill="#C9E3F5" opacity="0.2"/>
+  </g>
+
+  <!-- NIGHT 3: Two close on left, two spread on right -->
+  <g transform="translate(400, 366)">
+    <circle cx="0" cy="0" r="44" fill="url(#jupHaloG4)"/>
+    <circle cx="0" cy="0" r="28" fill="url(#jupGradG4)" stroke="#8A522C" stroke-width="2"/>
+    <path d="M-25 -7 Q0 -11 25 -7" fill="none" stroke="#B86B40" stroke-width="4" opacity="0.7"/>
+    <path d="M-26 6 Q0 10 26 6" fill="none" stroke="#A65A34" stroke-width="4.5" opacity="0.72"/>
+    <circle cx="-214" cy="0" r="5.5" fill="#C9E3F5"/><circle cx="-214" cy="0" r="10" fill="#C9E3F5" opacity="0.2"/>
+    <circle cx="-72" cy="0" r="6.5" fill="#F6D58E"/><circle cx="-72" cy="0" r="11" fill="#F6D58E" opacity="0.24"/>
+    <circle cx="104" cy="0" r="6" fill="#DCEEFF"/><circle cx="104" cy="0" r="11" fill="#DCEEFF" opacity="0.22"/>
+    <circle cx="182" cy="0" r="7" fill="#FFF2B8"/><circle cx="182" cy="0" r="12" fill="#FFF2B8" opacity="0.25"/>
+  </g>
+
+  <!-- NIGHT 4: All four dancing on the left & right in a fresh new pattern! -->
+  <g transform="translate(400, 500)">
+    <circle cx="0" cy="0" r="44" fill="url(#jupHaloG4)"/>
+    <circle cx="0" cy="0" r="28" fill="url(#jupGradG4)" stroke="#8A522C" stroke-width="2"/>
+    <path d="M-25 -7 Q0 -11 25 -7" fill="none" stroke="#B86B40" stroke-width="4" opacity="0.7"/>
+    <path d="M-26 6 Q0 10 26 6" fill="none" stroke="#A65A34" stroke-width="4.5" opacity="0.72"/>
+    <circle cx="-192" cy="0" r="7" fill="#FFF2B8"/><circle cx="-192" cy="0" r="12" fill="#FFF2B8" opacity="0.25"/>
+    <circle cx="-132" cy="0" r="6" fill="#DCEEFF"/><circle cx="-132" cy="0" r="11" fill="#DCEEFF" opacity="0.22"/>
+    <circle cx="-64" cy="0" r="6.5" fill="#F6D58E"/><circle cx="-64" cy="0" r="11" fill="#F6D58E" opacity="0.24"/>
+    <circle cx="156" cy="0" r="5.5" fill="#C9E3F5"/><circle cx="156" cy="0" r="10" fill="#C9E3F5" opacity="0.2"/>
+  </g>
+
+  <!-- Subtle flowing sinusoidal curve tracing one moon's orbit across the 4 nights! -->
+  <path d="M306 98 C460 155 560 205 534 232 C505 264 590 330 582 366 C560 412 248 456 208 500" fill="none" stroke="#FFE694" stroke-width="2.2" stroke-dasharray="6 6" opacity="0.45"/>
+</svg>
