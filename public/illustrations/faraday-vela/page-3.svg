@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="nightLabF3" cx="50%" cy="44%" r="60%">
+      <stop offset="0%" stop-color="#3A314A"/>
+      <stop offset="55%" stop-color="#221E30"/>
+      <stop offset="100%" stop-color="#14111E"/>
+    </radialGradient>
+    <radialGradient id="outerAuraF3" cx="50%" cy="42%" r="40%">
+      <stop offset="0%" stop-color="#FFD97D" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#69A8E8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#69A8E8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mantleBlueF3" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#3B82D6" stop-opacity="0.88"/>
+      <stop offset="45%" stop-color="#63A8EE" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#9BD0FF" stop-opacity="0.28"/>
+    </linearGradient>
+    <linearGradient id="luminousZoneF3" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#E87A24"/>
+      <stop offset="45%" stop-color="#F7BA3E"/>
+      <stop offset="100%" stop-color="#FFF5B8"/>
+    </linearGradient>
+    <linearGradient id="darkCoreF3" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#1C1926"/>
+      <stop offset="65%" stop-color="#322B42"/>
+      <stop offset="100%" stop-color="#4A3B52"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#nightLabF3)"/>
+  <rect width="800" height="600" fill="url(#outerAuraF3)"/>
+
+  <!-- Subtle starry-like warm sparkles in background -->
+  <g fill="#FFE49C" opacity="0.35">
+    <circle cx="120" cy="110" r="3"/>
+    <circle cx="670" cy="140" r="2.5"/>
+    <circle cx="170" cy="460" r="2.5"/>
+    <circle cx="640" cy="430" r="3"/>
+  </g>
+
+  <!-- Candle base at bottom center -->
+  <g transform="translate(310, 442)">
+    <path d="M18 10 L18 158 L162 158 L162 10 Q90 30 18 10 Z" fill="#F8EBD0" stroke="#B69968" stroke-width="3"/>
+    <ellipse cx="90" cy="10" rx="72" ry="18" fill="#FFF8E6" stroke="#B69968" stroke-width="2.5"/>
+    <ellipse cx="90" cy="12" rx="54" ry="12" fill="#F2BA4E"/>
+  </g>
+
+  <!-- THREE HIDDEN ZONES OF A CANDLE FLAME (Cross-section!) -->
+  <g transform="translate(260, 46)">
+    <!-- Zone 3: Outer invisible/faint blue hottest mantle -->
+    <path d="M140 14 C228 130 248 286 196 376 C172 414 108 414 84 376 C32 286 52 130 140 14 Z" fill="url(#mantleBlueF3)" stroke="#88C8FF" stroke-width="2.5" stroke-dasharray="9 6"/>
+
+    <!-- Zone 2: Bright luminous golden zone of glowing carbon particles -->
+    <path d="M140 52 C202 152 214 274 176 352 C160 384 120 384 104 352 C66 274 78 152 140 52 Z" fill="url(#luminousZoneF3)"/>
+
+    <!-- Tiny incandescent carbon sparks inside the luminous zone -->
+    <g fill="#FFFDF0" opacity="0.88">
+      <circle cx="114" cy="190" r="3.5"/>
+      <circle cx="168" cy="175" r="3"/>
+      <circle cx="122" cy="135" r="2.5"/>
+      <circle cx="158" cy="128" r="3"/>
+      <circle cx="140" cy="96" r="3.5"/>
+      <circle cx="176" cy="238" r="2.8"/>
+      <circle cx="104" cy="245" r="2.8"/>
+    </g>
+
+    <!-- Zone 1: Dark inner cone of unburned cool wax vapor -->
+    <path d="M140 198 C168 256 174 328 156 368 C148 386 132 386 124 368 C106 328 112 256 140 198 Z" fill="url(#darkCoreF3)" stroke="#6B5A78" stroke-width="2"/>
+
+    <!-- Subtle rising wax vapor swirls inside dark inner cone -->
+    <g fill="none" stroke="#9B8EA8" stroke-width="2" stroke-linecap="round" opacity="0.7">
+      <path d="M132 340 Q126 308 135 280"/>
+      <path d="M148 340 Q154 308 145 276"/>
+    </g>
+
+    <!-- Curving charred wick inside the dark center -->
+    <path d="M140 408 Q138 354 140 318 Q144 304 152 298" fill="none" stroke="#181210" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="152" cy="298" r="4.5" fill="#FF7E36"/>
+  </g>
+
+  <!-- Faraday's famous glass tube experiment: siphoning unburned wax vapor from the dark core! -->
+  <g>
+    <!-- Slender tilted glass tube inserted right into the dark center -->
+    <path d="M404 344 L615 212 L625 228 L414 360 Z" fill="#DDF4FA" fill-opacity="0.34" stroke="#BBE6F2" stroke-width="2.5"/>
+    <!-- White curls of unburned wax vapor traveling through tube and lighting at the top end! -->
+    <path d="M412 348 L612 222" fill="none" stroke="#EAE4D8" stroke-width="6" stroke-linecap="round" stroke-dasharray="10 8" opacity="0.75"/>
+    <!-- Second tiny flame burning at the far tip of the glass tube! -->
+    <g transform="translate(606, 152)">
+      <path d="M22 6 Q42 38 22 66 Q2 38 22 6 Z" fill="#F29B34"/>
+      <path d="M22 20 Q34 40 22 58 Q10 40 22 20 Z" fill="#FFF099"/>
+    </g>
+  </g>
+
+  <!-- Three visual callout indicator dots on the left pointing to the 3 zones (no text) -->
+  <g>
+    <!-- Outer blue mantle indicator -->
+    <line x1="158" y1="154" x2="328" y2="154" stroke="#85C4FF" stroke-width="2.5" stroke-dasharray="5 5"/>
+    <circle cx="158" cy="154" r="18" fill="#4E95E0" stroke="#D2ECFF" stroke-width="3"/>
+    <circle cx="328" cy="154" r="5" fill="#85C4FF"/>
+
+    <!-- Middle bright luminous zone indicator -->
+    <line x1="158" y1="258" x2="338" y2="258" stroke="#FFD973" stroke-width="2.5" stroke-dasharray="5 5"/>
+    <circle cx="158" cy="258" r="18" fill="#F5B83D" stroke="#FFF4C2" stroke-width="3"/>
+    <circle cx="338" cy="258" r="5" fill="#FFD973"/>
+
+    <!-- Inner dark vapor core indicator -->
+    <line x1="158" y1="364" x2="386" y2="364" stroke="#B6A8C9" stroke-width="2.5" stroke-dasharray="5 5"/>
+    <circle cx="158" cy="364" r="18" fill="#2E273D" stroke="#B6A8C9" stroke-width="3"/>
+    <circle cx="386" cy="364" r="5" fill="#B6A8C9"/>
+  </g>
+</svg>

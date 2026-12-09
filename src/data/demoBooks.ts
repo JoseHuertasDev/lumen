@@ -1,6 +1,42 @@
-import type { AdaptedChapter, AgeGroup } from "@/types/book";
+import type {
+  AdaptedChapter,
+  AgeGroup,
+  PublicDomainSource,
+} from "@/types/book";
+import {
+  DEMO_FARADAY_CHAPTERS,
+  FARADAY_CANDLE_EXCERPT,
+  FARADAY_PUBLIC_DOMAIN_SOURCE,
+  FARADAY_VARIANT_GROUP,
+} from "./faradayCandle";
+import {
+  DEMO_GALILEO_CHAPTERS,
+  GALILEO_PUBLIC_DOMAIN_SOURCE,
+  GALILEO_SIDEREUS_EXCERPT,
+  GALILEO_VARIANT_GROUP,
+} from "./galileoSidereus";
+
+export {
+  DEMO_FARADAY_CHAPTERS,
+  FARADAY_CANDLE_EXCERPT,
+  FARADAY_PUBLIC_DOMAIN_SOURCE,
+  FARADAY_VARIANT_GROUP,
+  DEMO_GALILEO_CHAPTERS,
+  GALILEO_PUBLIC_DOMAIN_SOURCE,
+  GALILEO_SIDEREUS_EXCERPT,
+  GALILEO_VARIANT_GROUP,
+};
 
 export const DEMO_VARIANT_GROUP = "el-viaje-del-beagle-cap-1";
+
+export const DARWIN_PUBLIC_DOMAIN_SOURCE: PublicDomainSource = {
+  originalTitle: "Journal of Researches (The Voyage of the Beagle, Chapter I)",
+  author: "Charles Darwin",
+  year: 1839,
+  license: "Dominio público",
+  sourceNote:
+    "Basado en el Capítulo I de Journal of Researches (El viaje del Beagle), publicado por Charles Darwin en Londres en 1839.",
+};
 
 export const DARWIN_BEAGLE_EXCERPT = `Capítulo I — Santiago (Islas de Cabo Verde), Peñas de San Pablo y Bahía
 Charles Darwin — El viaje del Beagle (1839, Dominio Público)
@@ -31,6 +67,7 @@ export const DEMO_BEAGLE_CHAPTERS: Record<AgeGroup, AdaptedChapter> = {
     readingMinutes: 4,
     coverAccent: "sky",
     sourceExcerpt: DARWIN_BEAGLE_EXCERPT,
+    publicDomainSource: DARWIN_PUBLIC_DOMAIN_SOURCE,
     isDemo: true,
     demoVariantGroup: DEMO_VARIANT_GROUP,
     createdAt: "2026-12-07T12:00:00.000Z",
@@ -142,6 +179,14 @@ export const DEMO_BEAGLE_CHAPTERS: Record<AgeGroup, AdaptedChapter> = {
           "Las islas de Cabo Verde se formaron hace muchísimo tiempo gracias a antiguos volcanes.",
       },
       {
+        term: "acantilados",
+        emoji: "🪨",
+        simpleDefinition:
+          "Paredes de roca muy altas y empinadas junto al mar, donde a veces se ven capas antiguas de la Tierra.",
+        example:
+          "En los acantilados de Santiago, Darwin descubrió una franja blanca llena de conchas marinas.",
+      },
+      {
         term: "plancton",
         emoji: "🌊",
         simpleDefinition:
@@ -205,6 +250,7 @@ export const DEMO_BEAGLE_CHAPTERS: Record<AgeGroup, AdaptedChapter> = {
     readingMinutes: 6,
     coverAccent: "sky",
     sourceExcerpt: DARWIN_BEAGLE_EXCERPT,
+    publicDomainSource: DARWIN_PUBLIC_DOMAIN_SOURCE,
     isDemo: true,
     demoVariantGroup: DEMO_VARIANT_GROUP,
     createdAt: "2026-12-07T12:00:00.000Z",
@@ -390,6 +436,7 @@ export const DEMO_BEAGLE_CHAPTERS: Record<AgeGroup, AdaptedChapter> = {
     readingMinutes: 7,
     coverAccent: "sky",
     sourceExcerpt: DARWIN_BEAGLE_EXCERPT,
+    publicDomainSource: DARWIN_PUBLIC_DOMAIN_SOURCE,
     isDemo: true,
     demoVariantGroup: DEMO_VARIANT_GROUP,
     createdAt: "2026-12-07T12:00:00.000Z",
@@ -570,3 +617,31 @@ export const DEMO_BEAGLE_CHAPTERS: Record<AgeGroup, AdaptedChapter> = {
       "Darwin tenía solo 22 años cuando empezó este diario y cuestionó ideas de científicos consagrados simplemente mirando con atención y anotando pruebas. ¿Qué tema de ciencia te gustaría investigar por tu cuenta hoy?",
   },
 };
+
+export interface DemoCatalogEntry {
+  variantGroup: string;
+  chapters: Record<AgeGroup, AdaptedChapter>;
+}
+
+export const DEMO_CATALOG: DemoCatalogEntry[] = [
+  {
+    variantGroup: DEMO_VARIANT_GROUP,
+    chapters: DEMO_BEAGLE_CHAPTERS,
+  },
+  {
+    variantGroup: FARADAY_VARIANT_GROUP,
+    chapters: DEMO_FARADAY_CHAPTERS,
+  },
+  {
+    variantGroup: GALILEO_VARIANT_GROUP,
+    chapters: DEMO_GALILEO_CHAPTERS,
+  },
+];
+
+export function getDemoChapter(
+  variantGroup: string,
+  ageGroup: AgeGroup
+): AdaptedChapter | null {
+  const entry = DEMO_CATALOG.find((item) => item.variantGroup === variantGroup);
+  return entry ? entry.chapters[ageGroup] : null;
+}

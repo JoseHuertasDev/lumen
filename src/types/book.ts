@@ -55,6 +55,14 @@ export interface StoryPage {
   illustrationCaption: string;
 }
 
+export interface PublicDomainSource {
+  originalTitle: string;
+  author: string;
+  year: number;
+  license: string;
+  sourceNote: string;
+}
+
 export interface AdaptedChapter {
   id: string;
   bookTitle: string;
@@ -67,6 +75,7 @@ export interface AdaptedChapter {
   readingMinutes: number;
   coverAccent: "amber" | "emerald" | "sky" | "rose";
   sourceExcerpt?: string;
+  publicDomainSource?: PublicDomainSource;
   pages: StoryPage[];
   glossary: GlossaryTerm[];
   questions: CuriousQuestion[];

@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="hallBgF1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2D2638"/>
+      <stop offset="55%" stop-color="#4A383E"/>
+      <stop offset="100%" stop-color="#6E4E3D"/>
+    </linearGradient>
+    <radialGradient id="candleAuraF1" cx="50%" cy="54%" r="44%">
+      <stop offset="0%" stop-color="#FFE699" stop-opacity="0.88"/>
+      <stop offset="45%" stop-color="#F2AA4C" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#F2AA4C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tableF1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9A6642"/>
+      <stop offset="100%" stop-color="#613B24"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Warm Victorian lecture hall backdrop -->
+  <rect width="800" height="600" fill="url(#hallBgF1)"/>
+
+  <!-- Curved wooden gallery arches of the Royal Institution -->
+  <g fill="none" stroke="#8C6750" stroke-width="3" opacity="0.35">
+    <path d="M40 240 Q400 130 760 240"/>
+    <path d="M20 300 Q400 190 780 300"/>
+    <path d="M100 185 Q400 95 700 185"/>
+  </g>
+  <!-- Tall arched window with wintry London blue night outside -->
+  <g>
+    <path d="M610 225 L610 105 Q665 52 720 105 L720 225 Z" fill="#23394D" stroke="#8C6750" stroke-width="4"/>
+    <line x1="665" y1="78" x2="665" y2="225" stroke="#8C6750" stroke-width="3"/>
+    <line x1="610" y1="150" x2="720" y2="150" stroke="#8C6750" stroke-width="3"/>
+    <!-- Gentle winter snowflakes outside -->
+    <g fill="#EBF6FA" opacity="0.75">
+      <circle cx="634" cy="112" r="2.5"/>
+      <circle cx="690" cy="126" r="2"/>
+      <circle cx="645" cy="178" r="2"/>
+      <circle cx="696" cy="186" r="2.8"/>
+    </g>
+  </g>
+
+  <!-- Soft golden glow radiating from the demonstration candles -->
+  <rect width="800" height="600" fill="url(#candleAuraF1)"/>
+
+  <!-- Wooden bookshelves on left -->
+  <g fill="#573928" stroke="#382216" stroke-width="2">
+    <rect x="44" y="96" width="128" height="190" rx="6"/>
+    <line x1="48" y1="156" x2="168" y2="156" stroke="#8C6345" stroke-width="4"/>
+    <line x1="48" y1="218" x2="168" y2="218" stroke="#8C6345" stroke-width="4"/>
+  </g>
+  <g>
+    <rect x="58" y="112" width="16" height="42" rx="2" fill="#B54E35"/>
+    <rect x="78" y="118" width="14" height="36" rx="2" fill="#4E786E"/>
+    <rect x="96" y="108" width="18" height="46" rx="2" fill="#D49A4A"/>
+    <rect x="118" y="116" width="15" height="38" rx="2" fill="#3E6278"/>
+    <rect x="137" y="112" width="18" height="42" rx="2" fill="#8C5A44"/>
+    <rect x="60" y="172" width="18" height="44" rx="2" fill="#D9A85B"/>
+    <rect x="82" y="178" width="15" height="38" rx="2" fill="#7D4C38"/>
+    <rect x="102" y="168" width="20" height="48" rx="2" fill="#5D7D5C"/>
+    <rect x="126" y="176" width="16" height="40" rx="2" fill="#B55D4A"/>
+  </g>
+
+  <!-- Friendly Michael Faraday standing warmly behind demonstration table -->
+  <g transform="translate(265, 138)">
+    <!-- Warm dark Victorian coat & white cravat -->
+    <path d="M58 148 Q110 124 162 148 L178 242 L42 242 Z" fill="#2E3645" stroke="#1B202A" stroke-width="2.5"/>
+    <polygon points="96,142 124,142 110,180" fill="#FFF9ED"/>
+    <path d="M98 146 Q110 158 122 146" fill="none" stroke="#C89B54" stroke-width="3"/>
+    <!-- Expressive welcoming arm gesturing toward the candle -->
+    <path d="M158 164 Q202 184 226 202" fill="none" stroke="#2E3645" stroke-width="22" stroke-linecap="round"/>
+    <circle cx="232" cy="206" r="11" fill="#EBB894" stroke="#5A3926" stroke-width="2"/>
+    <!-- Head & signature parted silver-gray hair -->
+    <circle cx="110" cy="94" r="42" fill="#F0C09B" stroke="#5A3926" stroke-width="2.4"/>
+    <path d="M68 92 Q66 50 110 46 Q154 50 152 92 Q144 68 110 66 Q76 68 68 92 Z" fill="#D6D2CC" stroke="#6E6A63" stroke-width="2"/>
+    <path d="M68 88 Q62 104 72 114" fill="none" stroke="#C7C2BA" stroke-width="8" stroke-linecap="round"/>
+    <path d="M152 88 Q158 104 148 114" fill="none" stroke="#C7C2BA" stroke-width="8" stroke-linecap="round"/>
+    <!-- Kind eyes & warm smile -->
+    <circle cx="95" cy="96" r="3.6" fill="#2B1F19"/>
+    <circle cx="125" cy="96" r="3.6" fill="#2B1F19"/>
+    <path d="M97 114 Q110 124 123 114" fill="none" stroke="#6B3D2C" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="84" cy="106" r="5" fill="#DF8F78" opacity="0.45"/>
+    <circle cx="136" cy="106" r="5" fill="#DF8F78" opacity="0.45"/>
+  </g>
+
+  <!-- Lecture demonstration table -->
+  <path d="M88 372 L712 372 L748 442 L52 442 Z" fill="url(#tableF1)" stroke="#422616" stroke-width="3"/>
+  <rect x="52" y="442" width="696" height="32" fill="#54331E" stroke="#361E11" stroke-width="2.5"/>
+
+  <!-- Trio of candles in brass holders on the table -->
+  <!-- Left tall beeswax candle -->
+  <g transform="translate(210, 260)">
+    <ellipse cx="26" cy="134" rx="30" ry="9" fill="#C99A42" stroke="#6E4E16" stroke-width="2"/>
+    <rect x="14" y="48" width="24" height="84" rx="4" fill="#F2D078" stroke="#9A7228" stroke-width="2"/>
+    <line x1="26" y1="38" x2="26" y2="48" stroke="#332318" stroke-width="2.4"/>
+    <path d="M26 12 Q38 28 26 42 Q14 28 26 12 Z" fill="#F6B244"/>
+    <path d="M26 22 Q32 32 26 40 Q20 32 26 22 Z" fill="#FFF7C8"/>
+  </g>
+
+  <!-- Hero central ivory wax candle -->
+  <g transform="translate(382, 232)">
+    <ellipse cx="32" cy="166" rx="42" ry="12" fill="#D4A64A" stroke="#6E4E16" stroke-width="2.4"/>
+    <rect x="14" y="62" width="36" height="102" rx="5" fill="#FFF8E6" stroke="#B89B6E" stroke-width="2.4"/>
+    <!-- Melted wax drip -->
+    <path d="M18 68 Q22 92 26 84 Q30 74 35 98 Q38 82 46 70" fill="none" stroke="#EFE1C2" stroke-width="4" stroke-linecap="round"/>
+    <line x1="32" y1="48" x2="32" y2="62" stroke="#2D2016" stroke-width="2.8"/>
+    <path d="M32 6 Q52 34 32 54 Q12 34 32 6 Z" fill="#F49B34"/>
+    <path d="M32 18 Q44 36 32 50 Q20 36 32 18 Z" fill="#FFE680"/>
+    <path d="M32 28 Q37 39 32 47 Q27 39 32 28 Z" fill="#FFFDF2"/>
+  </g>
+
+  <!-- Right glass bell jar & brass dish -->
+  <g transform="translate(525, 290)">
+    <ellipse cx="38" cy="108" rx="34" ry="10" fill="#B88C3A" stroke="#634514" stroke-width="2"/>
+    <path d="M12 106 L12 42 Q12 10 38 10 Q64 10 64 42 L64 106 Z" fill="#DDF3F8" fill-opacity="0.32" stroke="#CBE8F0" stroke-width="2.5"/>
+    <circle cx="38" cy="7" r="7" fill="#DDF3F8" fill-opacity="0.55" stroke="#CBE8F0" stroke-width="2"/>
+  </g>
+
+  <!-- Curious kids in foreground listening with wonder -->
+  <g transform="translate(105, 452)">
+    <!-- Child 1 (left) -->
+    <circle cx="62" cy="54" r="30" fill="#E8B48D" stroke="#4D2E1D" stroke-width="2.4"/>
+    <path d="M32 50 Q38 18 66 20 Q92 22 92 54 Q78 36 62 38 Q46 38 32 50 Z" fill="#4E3426"/>
+    <path d="M22 148 Q26 92 62 90 Q98 92 102 148 Z" fill="#B54E35" stroke="#6E2B1C" stroke-width="2.4"/>
+    <!-- Child 2 (center-left) -->
+    <circle cx="210" cy="64" r="28" fill="#D99B72" stroke="#4D2E1D" stroke-width="2.4"/>
+    <path d="M182 58 Q186 28 212 30 Q238 32 238 62 Q222 46 210 46 Q196 46 182 58 Z" fill="#2E221D"/>
+    <path d="M172 148 Q176 98 210 96 Q244 98 248 148 Z" fill="#4F785B" stroke="#2D4A35" stroke-width="2.4"/>
+    <!-- Child 3 (right) -->
+    <circle cx="515" cy="56" r="30" fill="#F0C29C" stroke="#4D2E1D" stroke-width="2.4"/>
+    <path d="M484 52 Q490 18 518 22 Q546 26 546 58 Q532 38 514 40 Q498 40 484 52 Z" fill="#8C532E"/>
+    <path d="M474 148 Q478 92 515 90 Q552 92 556 148 Z" fill="#3E6780" stroke="#233E4F" stroke-width="2.4"/>
+  </g>
+</svg>
