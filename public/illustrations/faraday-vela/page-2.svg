@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bgF2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2D2636"/>
+      <stop offset="55%" stop-color="#4A3A3A"/>
+      <stop offset="100%" stop-color="#352522"/>
+    </linearGradient>
+    <radialGradient id="glowF2" cx="38%" cy="30%" r="42%">
+      <stop offset="0%" stop-color="#FFF0A8" stop-opacity="0.9"/>
+      <stop offset="45%" stop-color="#EFA33B" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#EFA33B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="waxBodyF2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E8D8B8"/>
+      <stop offset="35%" stop-color="#FFF9EB"/>
+      <stop offset="78%" stop-color="#F2E2BE"/>
+      <stop offset="100%" stop-color="#CFAF7E"/>
+    </linearGradient>
+    <radialGradient id="waxPoolF2" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#FFF5C2"/>
+      <stop offset="65%" stop-color="#F2BE54"/>
+      <stop offset="100%" stop-color="#D48C32"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bgF2)"/>
+  <rect width="800" height="600" fill="url(#glowF2)"/>
+
+  <!-- Warm wooden surface at bottom -->
+  <rect x="0" y="510" width="800" height="90" fill="#5A3925"/>
+  <line x1="0" y1="510" x2="800" y2="510" stroke="#8C5D3C" stroke-width="3"/>
+
+  <!-- Large close-up candle with sculpted hollow wax cup -->
+  <g transform="translate(135, 65)">
+    <!-- Flame above the wick -->
+    <path d="M168 20 Q218 96 168 158 Q118 96 168 20 Z" fill="#F29429"/>
+    <path d="M168 44 Q202 104 168 148 Q134 104 168 44 Z" fill="#FFE073"/>
+    <path d="M168 74 Q186 112 168 142 Q150 112 168 74 Z" fill="#FFFDF0"/>
+    <!-- Subtle blue base of flame -->
+    <path d="M144 134 Q168 164 192 134 Q168 154 144 134 Z" fill="#4E9AE0" opacity="0.85"/>
+
+    <!-- Solid outer wax walls forming the "magic cup" -->
+    <path d="M62 215 L62 458 Q168 486 274 458 L274 215 Q232 238 168 238 Q104 238 62 215 Z" fill="url(#waxBodyF2)" stroke="#9C7F54" stroke-width="3"/>
+    <!-- Translucent top rim of the wax cup (air cools the outer wall!) -->
+    <ellipse cx="168" cy="215" rx="106" ry="36" fill="#FBF2DD" stroke="#B69564" stroke-width="3"/>
+    <!-- Glowing liquid wax pool inside the cup -->
+    <ellipse cx="168" cy="218" rx="84" ry="25" fill="url(#waxPoolF2)" stroke="#D99436" stroke-width="2"/>
+    <!-- Soft highlight ripples on the liquid pool -->
+    <ellipse cx="168" cy="218" rx="56" ry="14" fill="none" stroke="#FFF9D6" stroke-width="2" opacity="0.7"/>
+    <ellipse cx="168" cy="218" rx="30" ry="7" fill="none" stroke="#FFF9D6" stroke-width="1.8" opacity="0.8"/>
+
+    <!-- Braided cotton wick rising out of the liquid wax pool -->
+    <path d="M168 220 Q164 185 168 152 Q173 142 179 138" fill="none" stroke="#3B2B22" stroke-width="9" stroke-linecap="round"/>
+    <path d="M168 220 Q164 185 168 152" fill="none" stroke="#F6C868" stroke-width="3" stroke-dasharray="5 6" stroke-linecap="round"/>
+
+    <!-- Rising gentle cool-air arrows cooling the outside rim of the wax cup -->
+    <g fill="none" stroke="#9BD6E8" stroke-width="3.2" stroke-linecap="round" opacity="0.8">
+      <path d="M36 330 Q26 270 42 215"/>
+      <path d="M34 226 L42 215 L50 227"/>
+      <path d="M300 330 Q310 270 294 215"/>
+      <path d="M286 227 L294 215 L302 226"/>
+    </g>
+  </g>
+
+  <!-- Magnifying lens zoom showing CAPILLARY ACTION inside the braided wick fibers -->
+  <g transform="translate(495, 165)">
+    <!-- Connecting dotted zoom lines to wick -->
+    <line x1="-186" y1="95" x2="22" y2="55" stroke="#FFE7A6" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.8"/>
+    <line x1="-186" y1="115" x2="22" y2="178" stroke="#FFE7A6" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.8"/>
+
+    <!-- Brass rimmed magnifying circle -->
+    <circle cx="120" cy="120" r="112" fill="#FFFDF6" stroke="#C99642" stroke-width="8"/>
+    <circle cx="120" cy="120" r="102" fill="#FAF0DC" stroke="#DFC08B" stroke-width="2"/>
+
+    <!-- Liquid wax reservoir at bottom of lens -->
+    <path d="M32 172 Q120 154 208 172 A102 102 0 0 1 32 172 Z" fill="#F2BA4E" opacity="0.85"/>
+
+    <!-- Braided cotton threads acting like tiny capillary tubes -->
+    <g fill="none" stroke-linecap="round">
+      <path d="M88 212 Q78 164 98 118 Q112 80 96 34" stroke="#C9A87C" stroke-width="14"/>
+      <path d="M120 214 Q134 166 114 118 Q98 78 122 30" stroke="#DFC39B" stroke-width="14"/>
+      <path d="M150 210 Q140 164 156 116 Q168 78 148 36" stroke="#B59164" stroke-width="14"/>
+      <!-- Fiber twist texture -->
+      <path d="M88 212 Q78 164 98 118 Q112 80 96 34" stroke="#8C6A43" stroke-width="2.2" stroke-dasharray="8 8"/>
+      <path d="M120 214 Q134 166 114 118 Q98 78 122 30" stroke="#8C6A43" stroke-width="2.2" stroke-dasharray="8 8"/>
+      <path d="M150 210 Q140 164 156 116 Q168 78 148 36" stroke="#8C6A43" stroke-width="2.2" stroke-dasharray="8 8"/>
+    </g>
+
+    <!-- Glowing golden wax droplets climbing UP between the fibers! -->
+    <g fill="#F4A62A" stroke="#9C5E14" stroke-width="1.6">
+      <circle cx="104" cy="166" r="8"/>
+      <circle cx="136" cy="154" r="7.5"/>
+      <circle cx="108" cy="128" r="7"/>
+      <circle cx="134" cy="112" r="6.5"/>
+      <circle cx="110" cy="86" r="6"/>
+      <circle cx="136" cy="70" r="5.5"/>
+      <circle cx="118" cy="48" r="5"/>
+    </g>
+
+    <!-- Upward capillary arrows -->
+    <g fill="none" stroke="#B54E35" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="60" y1="158" x2="60" y2="86"/>
+      <polyline points="52,96 60,86 68,96"/>
+      <line x1="180" y1="158" x2="180" y2="86"/>
+      <polyline points="172,96 180,86 188,96"/>
+    </g>
+  </g>
+</svg>

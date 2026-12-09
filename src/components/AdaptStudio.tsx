@@ -91,10 +91,32 @@ export function AdaptStudio({
 
   const handleLoadDarwinSample = () => {
     setInputMode("paste");
-    setBookTitle("El viaje del Beagle");
-    setAuthor("Charles Darwin (1839)");
-    setChapterTitle("Capítulo 1: Santiago, Cabo Verde y Bahía");
-    setSourceText(DARWIN_BEAGLE_EXCERPT);
+    if (locale === "en") {
+      setBookTitle("The Voyage of the Beagle");
+      setAuthor("Charles Darwin (1839 · Public Domain)");
+      setChapterTitle("Chapter I: St. Jago, Cape Verde & Bahia");
+      setSourceText(
+        `Chapter I — St. Jago (Cape de Verd Islands), St. Paul's Rocks, and Bahia
+Charles Darwin — The Voyage of the Beagle (1839, Public Domain)
+
+After having been twice driven back by heavy southwestern gales, Her Majesty's ship Beagle, a ten-gun brig under the command of Captain Fitz Roy, sailed from Devonport on the 27th of December, 1831. The object of the expedition was to complete the survey of Patagonia and Tierra del Fuego, to survey the shores of Chile, Peru, and some islands in the Pacific, and to carry a chain of chronometrical measurements round the world. On the 16th of January, 1832, we anchored at Porto Praya, in St. Jago, the chief island of the Cape de Verd archipelago.
+
+Generally the atmosphere is hazy owing to an impalpable dust constantly falling upon the ship. The morning before we anchored I collected a little packet of this fine brown dust. Under the microscope, Professor Ehrenberg found that it consisted in great part of infusoria with siliceous shields and microscopic fragments of plants—sixty-seven distinct organic forms drifting in the wind hundreds of miles from the coast of Africa!
+
+The geology of the island was deeply interesting. Along the sea-cliffs ran a perfectly horizontal white band about forty-five feet above the water, packed with embedded sea-shells. This shell-bed rested on ancient volcanic rock and had later been covered by a stream of molten basaltic lava that poured into the sea while the shells lay on its floor, baking the limestone with its intense heat.
+
+In the tidal pools left among the rocks I watched an Octopus capable of changing its color like a chameleon, with clouds of grey, bright yellow, purple, and chestnut rippling across its skin. Whenever I tried to peer closely, it glided stealthily away, shot a dark cloud of ink to hide, and more than once greeted me with a well-aimed jet of water from its crevice. I even noticed one glowing softly in the dark inside my cabin.
+
+Crossing the Atlantic we reached St. Paul's Rocks, a tiny cluster of bare rocks in mid-ocean without a single plant or even a lichen. There I made an unexpected discovery: the first inhabitants of a newly formed oceanic island are not palm trees, but seabirds, swift crabs that steal fish from their nests, and tiny insects and spiders arriving hidden in the birds' feathers.
+
+Later, in Bahia (Brazil), I marveled at the tropical rainforest and studied a curious globe-fish called Diodon, which swallows water and air until it puffs into a spiny sphere and floats belly-up, still swimming smoothly with its pectoral fins. Days later we sailed through long bands of reddish-brown and golden sea: placing a single drop under my lens revealed millions of minute algae (Trichodesmium, called "sea-sawdust" by sailors) coloring vast stretches of the ocean.`
+      );
+    } else {
+      setBookTitle("El viaje del Beagle");
+      setAuthor("Charles Darwin (1839)");
+      setChapterTitle("Capítulo 1: Santiago, Cabo Verde y Bahía");
+      setSourceText(DARWIN_BEAGLE_EXCERPT);
+    }
     setError(null);
   };
 

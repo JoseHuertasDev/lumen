@@ -216,6 +216,11 @@ export interface Dictionary {
     listen: string;
     printTooltip: string;
     printPdf: string;
+    downloadEpubTooltip: string;
+    downloadEpub: string;
+    generatingEpub: string;
+    epubError: string;
+    closeErrorAria: string;
     switchingAgeBanner: string;
     scientificConceptPrefix: string;
     pageOf: (page: number, total: number) => string;
@@ -441,6 +446,11 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       listen: "Escuchar",
       printTooltip: "Imprimir o guardar como PDF",
       printPdf: "Imprimir / PDF",
+      downloadEpubTooltip: "Descargar capítulo en formato EPUB para e-readers y tablets",
+      downloadEpub: "Descargar EPUB",
+      generatingEpub: "Generando EPUB…",
+      epubError: "No se pudo generar el archivo EPUB.",
+      closeErrorAria: "Cerrar aviso de error",
       switchingAgeBanner: "Re-adaptando el capítulo para la nueva edad…",
       scientificConceptPrefix: "Idea científica:",
       pageOf: (page, total) => `Página ${page} de ${total}`,
@@ -727,6 +737,11 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       listen: "Listen",
       printTooltip: "Print or save as PDF",
       printPdf: "Print / PDF",
+      downloadEpubTooltip: "Download chapter as EPUB for e-readers and tablets",
+      downloadEpub: "Download EPUB",
+      generatingEpub: "Generating EPUB…",
+      epubError: "Could not generate the EPUB file.",
+      closeErrorAria: "Close error notice",
       switchingAgeBanner: "Re-adapting the chapter for the new age group…",
       scientificConceptPrefix: "Science idea:",
       pageOf: (page, total) => `Page ${page} of ${total}`,
@@ -1013,6 +1028,11 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       listen: "Ouvir",
       printTooltip: "Imprimir ou salvar como PDF",
       printPdf: "Imprimir / PDF",
+      downloadEpubTooltip: "Baixar capítulo em formato EPUB para e-readers e tablets",
+      downloadEpub: "Baixar EPUB",
+      generatingEpub: "Gerando EPUB…",
+      epubError: "Não foi possível gerar o arquivo EPUB.",
+      closeErrorAria: "Fechar aviso de erro",
       switchingAgeBanner: "Readaptando o capítulo para a nova faixa etária…",
       scientificConceptPrefix: "Ideia científica:",
       pageOf: (page, total) => `Página ${page} de ${total}`,

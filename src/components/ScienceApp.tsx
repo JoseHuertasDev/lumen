@@ -32,8 +32,8 @@ import {
 } from "@/lib/i18n";
 import { useLocale } from "./LocaleProvider";
 import {
-  DEMO_BEAGLE_CHAPTERS,
-  DEMO_VARIANT_GROUP,
+  DEMO_CATALOG,
+  getDemoChapter,
 } from "@/data/demoBooks";
 import {
   clearReadingProgress,
@@ -236,11 +236,14 @@ export function ScienceApp() {
   const handleSwitchAgeInReader = async (newAge: AgeGroup) => {
     if (!activeChapter) return;
 
-    // Instant switch for our pre-loaded demo chapter!
-    if (activeChapter.demoVariantGroup === DEMO_VARIANT_GROUP) {
-      setSelectedDemoAge(newAge);
-      setActiveChapter(DEMO_BEAGLE_CHAPTERS[newAge]);
-      return;
+    // Instant switch for any pre-loaded public-domain classic in DEMO_CATALOG!
+    if (activeChapter.demoVariantGroup) {
+      const matchedDemo = getDemoChapter(activeChapter.demoVariantGroup, newAge);
+      if (matchedDemo) {
+        setSelectedDemoAge(newAge);
+        setActiveChapter(matchedDemo);
+        return;
+      }
     }
 
     // For custom chapters, re-adapt from the saved sourceExcerpt using active engine
@@ -307,7 +310,19 @@ export function ScienceApp() {
     }
   };
 
-  const featuredDemo = DEMO_BEAGLE_CHAPTERS[selectedDemoAge];
+  const demoChapters = DEMO_CATALOG.map(
+    (entry) => entry.chapters[selectedDemoAge]
+  );
+
+  const coverAccentBadge: Record<
+    AdaptedChapter["coverAccent"],
+    { dot: string; eyebrow: string }
+  > = {
+    sky: { dot: "bg-slate-warm-ink", eyebrow: "text-slate-warm-ink" },
+    amber: { dot: "bg-lumen", eyebrow: "text-terracotta" },
+    emerald: { dot: "bg-sage", eyebrow: "text-sage-deep" },
+    rose: { dot: "bg-wax", eyebrow: "text-wax" },
+  };
 
   return (
     <div className="min-h-screen">
@@ -449,8 +464,8 @@ export function ScienceApp() {
         /* LIBRARY & HERO VIEW */
         <main className="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6">
           {/* Editorial Hero */}
-          <section className="mb-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-6">
+          <section className="mb-10 flex flex-col justify-between gap-6 rounded-[1.5rem] border border-line bg-page/80 p-6 shadow-[var(--shadow-paper)] sm:p-8 lg:flex-row lg:items-end">
+            <div className="max-w-2xl">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-lumen-soft px-3.5 py-1 text-xs font-semibold text-ink">
                 <Sparkles className="h-3.5 w-3.5 text-terracotta" />
                 {t.hero.badge}
@@ -462,126 +477,242 @@ export function ScienceApp() {
                 </em>
                 {t.hero.titleAfter}
               </h1>
-              <p className="mt-4 text-base leading-relaxed text-ink-soft sm:text-lg">
-                {t.hero.descriptionBefore}
-                <strong className="font-semibold text-ink">
-                  {t.hero.descriptionBook}
-                </strong>
-                {t.hero.descriptionAfter}
+              <p className="mt-3.5 text-base leading-relaxed text-ink-soft sm:text-lg">
+                {locale === "en" ? (
+                  <>
+                    Start reading our{" "}
+                    <strong className="font-semibold text-ink">
+                      {DEMO_CATALOG.length} public-domain science classics
+                    </strong>{" "}
+                    (Darwin, Faraday &amp; Galileo), or upload any chapter to
+                    turn it into an age-adapted interactive illustrated book.
+                  </>
+                ) : locale === "pt" ? (
+                  <>
+                    Comece lendo nossos{" "}
+                    <strong className="font-semibold text-ink">
+                      {DEMO_CATALOG.length} clássicos científicos em domínio
+                      público
+                    </strong>{" "}
+                    (Darwin, Faraday e Galileu), ou envie qualquer capítulo para
+                    transformá-lo em um livro ilustrado interativo por idade.
+                  </>
+                ) : (
+                  <>
+                    Empezá leyendo nuestros{" "}
+                    <strong className="font-semibold text-ink">
+                      {DEMO_CATALOG.length} clásicos científicos en dominio
+                      público
+                    </strong>{" "}
+                    (Darwin, Faraday y Galileo), o subí cualquier capítulo para
+                    convertirlo en un libro ilustrado interactivo según la edad.
+                  </>
+                )}
               </p>
+            </div>
 
-              <div className="mt-6 flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => openChapter(featuredDemo)}
-                  className="btn-ink-primary inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold"
+            <div className="flex shrink-0 flex-wrap items-center gap-3">
+              <a
+                href="#clasicos-iniciales"
+                className="btn-ink-primary inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold"
+              >
+                {locale === "en"
+                  ? "Explore classics"
+                  : locale === "pt"
+                    ? "Explorar clássicos"
+                    : "Explorar clásicos"}
+                <ArrowRight className="h-4 w-4" />
+              </a>
+              <button
+                type="button"
+                onClick={() => setView("adapt")}
+                className="inline-flex items-center gap-2 rounded-xl border border-line-strong bg-page px-5 py-3 text-sm font-semibold text-ink shadow-[var(--shadow-paper)] transition hover:bg-raised"
+              >
+                <PlusCircle className="h-4 w-4 text-terracotta" />
+                {t.hero.ctaAdaptOwn}
+              </button>
+            </div>
+          </section>
+
+          {/* PUBLIC-DOMAIN SCIENTIFIC CLASSICS CATALOG */}
+          <section id="clasicos-iniciales" className="mb-12 scroll-mt-24">
+            <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <p className="eyebrow-caps inline-flex items-center gap-1.5 text-xs text-terracotta">
+                  <Sparkle className="h-3.5 w-3.5 fill-lumen text-lumen" />
+                  {locale === "en"
+                    ? "Public domain · Ready to read with no AI setup"
+                    : locale === "pt"
+                      ? "Domínio público · Prontos para ler sem configurar IA"
+                      : "Dominio público · Listos para leer sin configurar IA"}
+                </p>
+                <h2 className="font-storybook mt-1 text-2xl font-semibold tracking-[-0.015em] text-ink sm:text-3xl">
+                  {locale === "en"
+                    ? "Illustrated Science Classics"
+                    : locale === "pt"
+                      ? "Clássicos científicos ilustrados"
+                      : "Clásicos científicos ilustrados"}
+                </h2>
+                <p className="mt-1 text-sm text-ink-soft">
+                  {locale === "en"
+                    ? "Switch age groups to see how each classic adapts vocabulary, glossary, and questions."
+                    : locale === "pt"
+                      ? "Experimente trocar a idade para ver como cada clássico adapta vocabulário, glossário e perguntas."
+                      : "Probá cambiar la edad para ver cómo se adapta cada clásico con vocabulario, glosario y preguntas a medida."}
+                </p>
+              </div>
+
+              {/* Shared Age Selector for the Classics Shelf */}
+              <div className="flex flex-col items-start gap-1.5 sm:items-end">
+                <span className="eyebrow-caps text-xs text-ink-soft">
+                  {getAgeGroupMeta(locale, selectedDemoAge).badge}
+                </span>
+                <div
+                  className="inline-flex flex-wrap items-center gap-1.5 rounded-xl border border-line bg-page p-1 shadow-[var(--shadow-paper)]"
+                  role="group"
+                  aria-label={t.featuredDemo.chooseAgePrompt}
                 >
-                  {t.hero.ctaReadDemo}
-                  <ArrowRight className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setView("adapt")}
-                  className="inline-flex items-center gap-2 rounded-xl border border-line-strong bg-page px-5 py-3.5 text-sm font-semibold text-ink shadow-[var(--shadow-paper)] transition hover:bg-raised"
-                >
-                  <PlusCircle className="h-4 w-4 text-terracotta" />
-                  {t.hero.ctaAdaptOwn}
-                </button>
+                  {(["5-7", "8-10", "11-13"] as AgeGroup[]).map((age) => (
+                    <button
+                      key={age}
+                      type="button"
+                      onClick={() => setSelectedDemoAge(age)}
+                      className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                        selectedDemoAge === age
+                          ? "bg-terracotta text-white shadow-xs"
+                          : "text-ink-soft hover:bg-raised hover:text-ink"
+                      }`}
+                    >
+                      {getAgeGroupMeta(locale, age).shortLabel}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
 
-            {/* Featured Interactive Book Card: El viaje del Beagle (Public Domain) */}
-            <div className="lg:col-span-6">
-              <div className="book-shadow overflow-hidden rounded-[1.25rem] border border-line bg-page">
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-raised">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/illustrations/beagle/page-1.svg"
-                    alt={t.featuredDemo.coverAlt}
-                    className="h-full w-full object-cover"
-                  />
-                  <div className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-line/80 bg-page/95 px-3 py-1 text-xs font-semibold text-ink shadow-[var(--shadow-paper)] backdrop-blur-xs">
-                    <Sparkle className="h-3.5 w-3.5 fill-lumen text-lumen" />
-                    {t.featuredDemo.badge}
-                  </div>
-                </div>
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+              {demoChapters.map((ch) => {
+                const savedIdx = readingProgress[ch.id] ?? 0;
+                const isDone = savedIdx >= ch.pages.length;
+                const isInProgress = savedIdx > 0 && !isDone;
+                const accent = coverAccentBadge[ch.coverAccent];
+                const sourceYear = ch.publicDomainSource?.year;
+                const sourceAuthor = ch.publicDomainSource?.author ?? ch.author;
 
-                <div className="p-6">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="eyebrow-caps text-xs text-terracotta">
-                      {t.featuredDemo.authorMeta}
-                    </p>
-                    <span className="inline-flex items-center gap-1 text-xs font-medium text-ink-soft">
-                      <Clock className="h-3.5 w-3.5" />
-                      {t.featuredDemo.readingMeta(
-                        featuredDemo.readingMinutes,
-                        featuredDemo.pages.length
+                return (
+                  <article
+                    key={ch.id}
+                    onClick={() => openChapter(ch)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        openChapter(ch);
+                      }
+                    }}
+                    className="book-shadow group flex cursor-pointer flex-col overflow-hidden rounded-[1.25rem] border border-line bg-page transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)]"
+                  >
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-raised">
+                      {ch.pages[0]?.illustrationUrl && (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={ch.pages[0].illustrationUrl}
+                          alt={`${ch.bookTitle} — ${sourceAuthor}`}
+                          className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                        />
                       )}
-                    </span>
-                  </div>
-                  <h2 className="font-storybook mt-1 text-2xl font-semibold tracking-[-0.015em] text-ink">
-                    {t.featuredDemo.title}
-                  </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-                    {featuredDemo.summary}
-                  </p>
-
-                  {/* Choose age right on the card */}
-                  <div className="mt-4">
-                    <p className="eyebrow-caps mb-2 text-xs text-ink-soft">
-                      {t.featuredDemo.chooseAgePrompt}
-                    </p>
-                    <div className="flex flex-wrap items-center gap-2">
-                      {(["5-7", "8-10", "11-13"] as AgeGroup[]).map((age) => (
-                        <button
-                          key={age}
-                          type="button"
-                          onClick={() => setSelectedDemoAge(age)}
-                          className={`rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
-                            selectedDemoAge === age
-                              ? "border-terracotta bg-terracotta text-white"
-                              : "border-line bg-paper text-ink hover:border-line-strong hover:bg-raised"
-                          }`}
-                        >
-                          {getAgeGroupMeta(locale, age).shortLabel}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="mt-5 flex items-center justify-between border-t border-line pt-4">
-                    <div className="flex items-center gap-3 text-xs font-medium text-ink-soft">
-                      <span className="inline-flex items-center gap-1">
-                        <BookMarked className="h-3.5 w-3.5 text-terracotta" />
-                        {t.featuredDemo.termsCount(featuredDemo.glossary.length)}
-                      </span>
-                      <span className="inline-flex items-center gap-1">
-                        <HelpCircle className="h-3.5 w-3.5 text-sage" />
-                        {t.featuredDemo.questionsCount(
-                          featuredDemo.questions.length
-                        )}
+                      <div className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-line/80 bg-page/95 px-2.5 py-1 text-[11px] font-semibold text-ink shadow-[var(--shadow-paper)] backdrop-blur-xs">
+                        <span
+                          className={`h-2 w-2 rounded-full ${accent.dot}`}
+                          aria-hidden="true"
+                        />
+                        {locale === "en"
+                          ? "Public domain"
+                          : locale === "pt"
+                            ? "Domínio público"
+                            : "Dominio público"}
+                        {sourceYear ? ` · ${sourceYear}` : ""}
+                      </div>
+                      <span className="absolute right-3 top-3 rounded-full border border-line/80 bg-page/95 px-2.5 py-1 text-[11px] font-semibold text-ink backdrop-blur-xs">
+                        {getAgeGroupMeta(locale, ch.ageGroup).shortLabel}
                       </span>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => openChapter(featuredDemo)}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-ink px-4 py-2 text-xs font-semibold text-white transition hover:bg-ink/90"
-                    >
-                      {(readingProgress[featuredDemo.id] ?? 0) > 0
-                        ? (readingProgress[featuredDemo.id] ?? 0) >=
-                          featuredDemo.pages.length
-                          ? t.featuredDemo.continueQuestions
-                          : t.featuredDemo.continuePage(
-                              (readingProgress[featuredDemo.id] ?? 0) + 1
-                            )
-                        : t.featuredDemo.openBook(
-                            getAgeGroupMeta(locale, selectedDemoAge).shortLabel
-                          )}
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
-                </div>
-              </div>
+
+                    <div className="flex flex-1 flex-col justify-between p-5">
+                      <div>
+                        <p className={`eyebrow-caps text-xs ${accent.eyebrow}`}>
+                          {sourceAuthor}
+                        </p>
+                        <h3 className="font-storybook mt-1 text-xl font-semibold leading-snug tracking-[-0.015em] text-ink">
+                          {ch.bookTitle}
+                        </h3>
+                        <p className="mt-1 text-xs font-semibold text-terracotta">
+                          {ch.chapterTitle}
+                        </p>
+                        <p className="mt-2.5 text-sm leading-relaxed text-ink-soft">
+                          {ch.summary}
+                        </p>
+                      </div>
+
+                      <div className="mt-5">
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs font-medium text-ink-soft">
+                          <span className="inline-flex items-center gap-1">
+                            <Clock className="h-3.5 w-3.5" />
+                            {t.featuredDemo.readingMeta(
+                              ch.readingMinutes,
+                              ch.pages.length
+                            )}
+                          </span>
+                          <span className="inline-flex items-center gap-1">
+                            <BookMarked className="h-3.5 w-3.5 text-terracotta" />
+                            {t.featuredDemo.termsCount(ch.glossary.length)}
+                          </span>
+                          <span className="inline-flex items-center gap-1">
+                            <HelpCircle className="h-3.5 w-3.5 text-sage" />
+                            {t.featuredDemo.questionsCount(ch.questions.length)}
+                          </span>
+                        </div>
+
+                        <div className="mt-4 flex items-center justify-between gap-2 border-t border-line pt-4">
+                          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-soft">
+                            {isDone ? (
+                              <>
+                                <CheckCircle2 className="h-3.5 w-3.5 text-sage" />
+                                <span className="text-sage-deep">
+                                  {t.library.completed(ch.pages.length)}
+                                </span>
+                              </>
+                            ) : isInProgress ? (
+                              <>
+                                <Bookmark className="h-3.5 w-3.5 text-lumen" />
+                                <span>
+                                  {t.library.pageProgress(
+                                    savedIdx + 1,
+                                    ch.pages.length
+                                  )}
+                                </span>
+                              </>
+                            ) : locale === "en" ? (
+                              "Ready to read"
+                            ) : locale === "pt" ? (
+                              "Pronto para ler"
+                            ) : (
+                              "Listo para leer"
+                            )}
+                          </span>
+                          <span className="inline-flex items-center gap-1.5 rounded-xl bg-ink px-3.5 py-2 text-xs font-semibold text-white transition group-hover:bg-terracotta">
+                            {savedIdx > 0
+                              ? t.library.continueAction
+                              : t.library.openAction}
+                            <ArrowRight className="h-3.5 w-3.5" />
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </section>
 
@@ -653,7 +784,7 @@ export function ScienceApp() {
                 <p className="mx-auto mt-1 max-w-md text-sm text-ink-soft">
                   {t.library.emptyDescBefore}
                   <strong className="font-semibold text-ink">
-                    {t.library.emptyDescBook}
+                    Darwin, Faraday &amp; Galileo
                   </strong>
                   {t.library.emptyDescAfter}
                 </p>

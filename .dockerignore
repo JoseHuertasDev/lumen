@@ -1,0 +1,37 @@
+# Dependencias y compilaciones previas
+node_modules
+.next
+out
+build
+coverage
+*.tsbuildinfo
+
+# Control de versiones y archivos de editor / sistema
+.git
+.gitignore
+.github
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+
+# Variables de entorno y secretos (¡nunca incluir claves en la imagen!)
+.env
+.env.*
+!.env.local.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Documentación y archivos de despliegue no necesarios en tiempo de ejecución
+README.md
+CONTRIBUTING.md
+docs/
+start.sh
+docker-compose.yml
+fly.toml
+render.yaml
+railway.json
