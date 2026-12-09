@@ -11,6 +11,7 @@ import {
   Check,
 } from "lucide-react";
 import type { AiProvider } from "@/types/book";
+import { useLocale } from "./LocaleProvider";
 
 interface ApiKeyModalProps {
   isOpen: boolean;
@@ -35,6 +36,7 @@ export function ApiKeyModal({
   hasServerKey,
   onSaveKey,
 }: ApiKeyModalProps) {
+  const { t } = useLocale();
   const [draft, setDraft] = useState(apiKey);
   const [selectedProvider, setSelectedProvider] = useState<AiProvider>(provider);
 
@@ -61,7 +63,7 @@ export function ApiKeyModal({
           type="button"
           onClick={onClose}
           className="absolute right-4 top-4 rounded-full p-2 text-ink-soft transition hover:bg-raised hover:text-ink"
-          aria-label="Cerrar"
+          aria-label={t.apiModal.closeAria}
         >
           <X className="h-5 w-5" />
         </button>
@@ -76,10 +78,10 @@ export function ApiKeyModal({
           </div>
           <div>
             <h2 className="font-storybook text-xl font-semibold tracking-[-0.01em] text-ink">
-              Motor de Inteligencia Artificial
+              {t.apiModal.title}
             </h2>
             <p className="text-sm text-ink-soft">
-              Elegí cómo querés adaptar capítulos y generar ilustraciones.
+              {t.apiModal.subtitle}
             </p>
           </div>
         </div>
@@ -99,7 +101,7 @@ export function ApiKeyModal({
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink">
                   <Terminal className="h-4 w-4 text-sage" />
-                  Antigravity CLI
+                  {t.apiModal.agyTitle}
                 </span>
                 {selectedProvider === "agy" && (
                   <span className="flex h-5 w-5 items-center justify-center rounded-full bg-terracotta text-white">
@@ -108,11 +110,11 @@ export function ApiKeyModal({
                 )}
               </div>
               <p className="mt-1.5 text-xs leading-relaxed text-ink-soft">
-                Sin API key. Usa tu sesión local de{" "}
+                {t.apiModal.agyDescBefore}
                 <code className="font-mono-lumen rounded border border-line bg-page px-1 py-0.5 text-[11px] text-ink">
                   agy
-                </code>{" "}
-                para texto e ilustraciones.
+                </code>
+                {t.apiModal.agyDescAfter}
               </p>
               <p
                 className={`mt-2.5 inline-flex items-center gap-1 text-[11px] font-semibold ${
@@ -122,12 +124,12 @@ export function ApiKeyModal({
                 {hasAgyCli ? (
                   <>
                     <Check className="h-3.5 w-3.5 text-sage" />
-                    agy detectado en esta Mac
+                    {t.apiModal.agyDetected}
                   </>
                 ) : (
                   <>
                     <X className="h-3.5 w-3.5 text-wax" />
-                    agy no encontrado
+                    {t.apiModal.agyNotFound}
                   </>
                 )}
               </p>
@@ -145,7 +147,7 @@ export function ApiKeyModal({
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink">
                   <KeyRound className="h-4 w-4 text-terracotta" />
-                  Gemini API Key
+                  {t.apiModal.geminiTitle}
                 </span>
                 {selectedProvider === "gemini" && (
                   <span className="flex h-5 w-5 items-center justify-center rounded-full bg-terracotta text-white">
@@ -154,16 +156,18 @@ export function ApiKeyModal({
                 )}
               </div>
               <p className="mt-1.5 text-xs leading-relaxed text-ink-soft">
-                Llamadas directas y más rápidas con tu clave de Google AI Studio.
+                {t.apiModal.geminiDesc}
               </p>
               <p className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-semibold text-ink-soft">
                 {apiKey || hasServerKey ? (
                   <>
                     <Check className="h-3.5 w-3.5 text-sage" />
-                    <span className="text-sage-deep">Clave configurada</span>
+                    <span className="text-sage-deep">
+                      {t.apiModal.keyConfigured}
+                    </span>
                   </>
                 ) : (
-                  "Requiere API key"
+                  t.apiModal.keyRequired
                 )}
               </p>
             </button>
@@ -175,15 +179,14 @@ export function ApiKeyModal({
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-sage" />
                 <div>
                   <p className="font-semibold">
-                    Listo para usar sin API key ni billing extra
+                    {t.apiModal.agyReadyTitle}
                   </p>
                   <p className="mt-1 text-ink-soft">
-                    Lumen ejecuta{" "}
+                    {t.apiModal.agyReadyDescBefore}
                     <code className="font-mono-lumen rounded border border-line bg-paper px-1.5 py-0.5 text-[11px] text-ink">
                       {agyPath || "agy"}
-                    </code>{" "}
-                    en modo no-interactivo para adaptar el texto y generar
-                    ilustraciones con tu sesión de Antigravity.
+                    </code>
+                    {t.apiModal.agyReadyDescAfter}
                   </p>
                 </div>
               </div>
@@ -194,11 +197,11 @@ export function ApiKeyModal({
                 <div className="flex items-start gap-2.5 rounded-xl border border-sage/25 bg-sage-soft p-3 text-xs text-sage-deep">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-sage" />
                   <div>
-                    <strong>Clave detectada en el servidor</strong> (
+                    <strong>{t.apiModal.serverKeyDetected}</strong> (
                     <code className="font-mono-lumen rounded border border-line bg-paper px-1 py-0.5 text-[11px] text-ink">
                       .env.local
                     </code>
-                    ). Podés dejar vacío el campo para usarla.
+                    ){t.apiModal.serverKeyHint}
                   </div>
                 </div>
               )}
@@ -208,14 +211,14 @@ export function ApiKeyModal({
                   htmlFor="gemini-key-input"
                   className="mb-1.5 block text-sm font-semibold text-ink"
                 >
-                  Tu clave de Google AI Studio (Gemini)
+                  {t.apiModal.keyInputLabel}
                 </label>
                 <input
                   id="gemini-key-input"
                   type="password"
                   value={draft}
                   onChange={(e) => setDraft(e.target.value)}
-                  placeholder="AIzaSy..."
+                  placeholder={t.apiModal.keyInputPlaceholder}
                   className="font-mono-lumen w-full rounded-xl border border-line bg-paper px-4 py-3 text-sm text-ink placeholder:text-ink-soft/60 focus:border-terracotta focus:bg-page focus:outline-none"
                 />
               </div>
@@ -223,11 +226,11 @@ export function ApiKeyModal({
               <div className="flex items-start gap-2 rounded-xl border border-line bg-paper p-3 text-xs text-ink-soft">
                 <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-terracotta" />
                 <p>
-                  Se guarda solo en tu navegador (
+                  {t.apiModal.localStorageNoteBefore}
                   <code className="font-mono-lumen rounded border border-line bg-page px-1 py-0.5 text-[11px] text-ink">
                     localStorage
                   </code>
-                  ) y se envía únicamente a tu servidor local.
+                  {t.apiModal.localStorageNoteAfter}
                 </p>
               </div>
             </div>
@@ -241,12 +244,12 @@ export function ApiKeyModal({
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-terracotta hover:underline"
               >
-                Obtener clave en AI Studio
+                {t.apiModal.getKeyLink}
                 <ExternalLink className="h-3.5 w-3.5" />
               </a>
             ) : (
               <span className="text-xs text-ink-soft">
-                Modo local con Antigravity CLI
+                {t.apiModal.localModeNote}
               </span>
             )}
 
@@ -260,14 +263,14 @@ export function ApiKeyModal({
                   }}
                   className="rounded-xl px-3.5 py-2 text-sm font-semibold text-ink-soft transition hover:bg-raised hover:text-ink"
                 >
-                  Borrar clave
+                  {t.apiModal.clearKey}
                 </button>
               )}
               <button
                 type="submit"
                 className="btn-ink-primary rounded-xl px-5 py-2.5 text-sm font-semibold"
               >
-                Guardar configuración
+                {t.apiModal.saveConfig}
               </button>
             </div>
           </div>

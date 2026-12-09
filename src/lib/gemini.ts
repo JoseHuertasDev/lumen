@@ -6,6 +6,7 @@ import {
   type AgeGroup,
   type ArtStyle,
   type ChapterLength,
+  type Locale,
   type NarrativeStyle,
 } from "@/types/book";
 
@@ -17,24 +18,52 @@ export function resolveGeminiKey(headerKey?: string | null): string | null {
   return null;
 }
 
-const AGE_INSTRUCTIONS: Record<AgeGroup, string> = {
-  "5-7": `Audiencia: niños de 5 a 7 años (lectura compartida o primeros lectores).
+const LANGUAGE_PROMPT_CONFIG: Record<
+  Locale,
+  { name: string; toneGuidance: string; authorFallback: string }
+> = {
+  es: {
+    name: "Español",
+    toneGuidance:
+      "español natural, cálido y amigable para niños, sin jerga académica innecesaria",
+    authorFallback: "Autor",
+  },
+  en: {
+    name: "English",
+    toneGuidance:
+      "natural, warm, child-friendly English without unnecessary academic jargon",
+    authorFallback: "Author",
+  },
+  pt: {
+    name: "Português",
+    toneGuidance:
+      "português brasileiro natural, caloroso e acolhedor para crianças, sem jargão acadêmico desnecessário",
+    authorFallback: "Autor",
+  },
+};
+
+function getAgeInstructions(ageGroup: AgeGroup, language: Locale): string {
+  const tone = LANGUAGE_PROMPT_CONFIG[language].toneGuidance;
+  const instructions: Record<AgeGroup, string> = {
+    "5-7": `Audiencia: niños de 5 a 7 años (lectura compartida o primeros lectores).
 - Usa frases cortas y musicales (máximo 14-18 palabras por oración).
 - Explica cada idea científica con comparaciones de la vida cotidiana (casa, parque, comida, familia, juegos).
-- Mantén un tono cálido, tierno, asombrado y cercano (español neutro/rioplatense amigable sin jerga académica difícil).
+- Mantén un tono cálido, tierno, asombrado y cercano (${tone}).
 - Incluye entre 4 y 5 páginas ilustradas, con 2 párrafos breves por página.
 - El glosario debe tener 4 a 5 palabras clave con definiciones súper sencillas.`,
-  "8-10": `Audiencia: niños de 8 a 10 años (lectores curiosos e independientes).
-- Usa un ritmo dinámico, cercano y entusiasta, con preguntas retóricas que despierten la curiosidad.
+    "8-10": `Audiencia: niños de 8 a 10 años (lectores curiosos e independientes).
+- Usa un ritmo dinámico, cercano y entusiasta (${tone}), con preguntas retóricas que despierten la curiosidad.
 - Conserva los conceptos científicos reales del libro original, pero tradúcelos con analogías brillantes y ejemplos concretos.
 - Incluye entre 5 y 6 páginas ilustradas, con 2 a 3 párrafos ágiles por página.
 - El glosario debe tener 5 a 6 términos científicos reales que aparezcan textualmente en los párrafos.`,
-  "11-13": `Audiencia: preadolescentes de 11 a 13 años (divulgación científica juvenil).
-- Trata al lector como alguien inteligente y curioso: nunca seas infantil ni condescendiente.
+    "11-13": `Audiencia: preadolescentes de 11 a 13 años (divulgación científica juvenil).
+- Trata al lector como alguien inteligente y curioso: nunca seas infantil ni condescendiente (${tone}).
 - Explica hipótesis científicas, evidencia, contrastes con mitos populares y cómo piensan los científicos.
 - Incluye entre 5 y 6 páginas ilustradas, con 2 a 3 párrafos ricos y bien estructurados por página.
 - El glosario debe tener 6 conceptos científicos relevantes presentes textualmente en el relato.`,
-};
+  };
+  return instructions[ageGroup];
+}
 
 const STYLE_INSTRUCTIONS: Record<NarrativeStyle, string> = {
   cuento:
@@ -55,6 +84,7 @@ interface AdaptRequest {
   narrativeStyle: NarrativeStyle;
   artStyle: ArtStyle;
   chapterLength?: ChapterLength;
+  language?: Locale;
 }
 
 const TEXT_MODELS = ["gemini-3.5-flash-lite", "gemini-3.5-flash"] as const;
@@ -72,6 +102,8 @@ export async function adaptChapterWithGemini(
   const ai = new GoogleGenAI({ apiKey: req.apiKey });
 
   const trimmedSource = req.sourceText.slice(0, MAX_SOURCE_CHARS);
+  const language: Locale = req.language || "es";
+  const langConfig = LANGUAGE_PROMPT_CONFIG[language];
   const artDirective = ART_STYLE_META[req.artStyle].promptDirective;
   const chapterLength: ChapterLength =
     req.chapterLength || (trimmedSource.length > 15_000 ? "completo" : "corto");
@@ -80,24 +112,26 @@ export async function adaptChapterWithGemini(
       ? "EXTENSIÓN SOLICITADA (ADAPTACIÓN COMPLETA): Este es un capítulo largo y rico. Crea entre 8 y 11 páginas ilustradas para recorrer TODO el arco del capítulo de principio a fin sin saltear las historias, ejemplos, comparaciones ni el cierre del autor. Incluye entre 6 y 8 términos en el glosario y 4 preguntas curiosas."
       : "EXTENSIÓN SOLICITADA (RESUMEN ÁGIL): Crea entre 5 y 6 páginas ilustradas sintetizando las ideas más importantes de todo el capítulo (desde el inicio hasta la conclusión final).";
 
-  const systemInstruction = `Eres un editor y divulgador científico premiado especializado en adaptar libros de ciencia para adultos en libros infantiles ilustrados rigurosos, emocionantes y memorables en español.
+  const systemInstruction = `Eres un editor y divulgador científico premiado especializado en adaptar libros de ciencia para adultos en libros infantiles ilustrados rigurosos, emocionantes y memorables.
 
 REGLAS CLAVE:
-1. FIDELIDAD CIENTÍFICA Y COBERTURA TOTAL: Lee el texto completo de principio a fin. Nunca inventes datos falsos ni distorsiones la tesis real del autor. Si el texto original tiene errores menores de OCR, números de página sueltos o encabezados repetidos, ignoralos y reconstruí con fidelidad las ideas del autor. Si es un texto histórico clásico (por ejemplo del siglo XIX), enfocate en las observaciones científicas y la aventura naturalista usando lenguaje actual y respetuoso para niños, omitiendo comentarios o prejuicios anticuados de época.
-2. GLOSARIO INTEGRADO: Cada palabra en "glossary[].term" DEBE aparecer escrita exactamente (misma palabra o forma singular/plural natural) dentro de al menos un párrafo de "pages[].paragraphs" para que la app pueda resaltarla interactivamente.
-3. ILUSTRACIONES SIN TEXTO: Cada "illustrationPrompt" debe estar en inglés, describir una escena visual concreta, cálida y rica para ilustrar esa página en estilo "${artDirective}", e indicar explícitamente "no text, no letters, no words, no labels".
-4. PREGUNTAS CURIOSAS: Crea preguntas divertidas tipo trivia comprensiva (con 3 opciones cada una) que refuercen lo aprendido de todo el capítulo, con explicaciones entusiastas.
-5. DEBATE EN FAMILIA: Incluye una pregunta abierta en "familyDiscussion" para charlar entre chicos y grandes después de leer.`;
+1. IDIOMA DE SALIDA OBLIGATORIO (${langConfig.name}): Escribe TODO el contenido para el lector en ${langConfig.name} (${langConfig.toneGuidance}): "adaptedChapterTitle", "summary", "pages[].heading", "pages[].paragraphs", "pages[].didYouKnow", "pages[].scientificConcept", "pages[].illustrationCaption", "glossary[]" ("term", "simpleDefinition", "example"), "questions[]" ("question", "options", "explanation") y "familyDiscussion" — incluso si el texto fuente está en otro idioma. ÚNICA EXCEPCIÓN: "pages[].illustrationPrompt" debe escribirse siempre en INGLÉS.
+2. FIDELIDAD CIENTÍFICA Y COBERTURA TOTAL: Lee el texto completo de principio a fin. Nunca inventes datos falsos ni distorsiones la tesis real del autor. Si el texto original tiene errores menores de OCR, números de página sueltos o encabezados repetidos, ignoralos y reconstruí con fidelidad las ideas del autor. Si es un texto histórico clásico (por ejemplo del siglo XIX), enfocate en las observaciones científicas y la aventura naturalista usando lenguaje actual y respetuoso para niños, omitiendo comentarios o prejuicios anticuados de época.
+3. GLOSARIO INTEGRADO: Cada palabra en "glossary[].term" DEBE estar en ${langConfig.name} y aparecer escrita exactamente (misma palabra o forma singular/plural natural) dentro de al menos un párrafo de "pages[].paragraphs" para que la app pueda resaltarla interactivamente.
+4. ILUSTRACIONES SIN TEXTO: Cada "illustrationPrompt" debe estar en INGLÉS, describir una escena visual concreta, cálida y rica para ilustrar esa página en estilo "${artDirective}", e indicar explícitamente "no text, no letters, no words, no labels".
+5. PREGUNTAS CURIOSAS: Crea preguntas divertidas tipo trivia comprensiva (con 3 opciones cada una) en ${langConfig.name} que refuercen lo aprendido de todo el capítulo, con explicaciones entusiastas.
+6. DEBATE EN FAMILIA: Incluye una pregunta abierta en "familyDiscussion" en ${langConfig.name} para charlar entre chicos y grandes después de leer.`;
 
-  const prompt = `Adapta el siguiente fragmento o capítulo de un libro de ciencia para adultos en un capítulo ilustrado interactivo para niños.
+  const prompt = `Adapta el siguiente fragmento o capítulo de un libro de ciencia para adultos en un capítulo ilustrado interactivo para niños escrito íntegramente en ${langConfig.name} (salvo illustrationPrompt, que va en inglés).
 
 DATOS DEL LIBRO:
 - Título del libro: ${req.bookTitle}
 - Autor: ${req.author || "No especificado"}
 - Capítulo: ${req.chapterTitle}
+- Idioma de salida: ${langConfig.name}
 
 CONFIGURACIÓN DE ADAPTACIÓN:
-${AGE_INSTRUCTIONS[req.ageGroup]}
+${getAgeInstructions(req.ageGroup, language)}
 ${STYLE_INSTRUCTIONS[req.narrativeStyle]}
 ${lengthDirective}
 
@@ -236,7 +270,7 @@ ${trimmedSource}
   return {
     id: `chap-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
     bookTitle: req.bookTitle.trim(),
-    author: req.author.trim() || "Autor",
+    author: req.author.trim() || langConfig.authorFallback,
     chapterTitle: parsed.adaptedChapterTitle || req.chapterTitle.trim(),
     ageGroup: req.ageGroup,
     narrativeStyle: req.narrativeStyle,
@@ -260,6 +294,7 @@ ${trimmedSource}
     })),
     familyDiscussion: parsed.familyDiscussion,
     createdAt: new Date().toISOString(),
+    language,
   };
 }
 

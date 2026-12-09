@@ -1,5 +1,7 @@
 export type AiProvider = "agy" | "gemini";
 
+export type Locale = "es" | "en" | "pt";
+
 export type AgeGroup = "5-7" | "8-10" | "11-13";
 
 export type NarrativeStyle = "cuento" | "aventura" | "curioso";
@@ -81,6 +83,7 @@ export interface AdaptedChapter {
   questions: CuriousQuestion[];
   familyDiscussion: string;
   createdAt: string;
+  language?: Locale;
   isDemo?: boolean;
   demoVariantGroup?: string;
 }

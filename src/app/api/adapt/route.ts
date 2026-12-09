@@ -1,11 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { adaptChapterWithGemini, resolveGeminiKey } from "@/lib/gemini";
 import { adaptChapterWithAgy, findAgyBinary } from "@/lib/agy";
+import { isLocale } from "@/lib/i18n";
 import type {
   AgeGroup,
   AiProvider,
   ArtStyle,
   ChapterLength,
+  Locale,
   NarrativeStyle,
 } from "@/types/book";
 
@@ -21,6 +23,7 @@ export async function POST(request: NextRequest) {
       narrativeStyle?: NarrativeStyle;
       artStyle?: ArtStyle;
       chapterLength?: ChapterLength;
+      language?: Locale;
     };
 
     const sourceText = body.sourceText?.trim() || "";
@@ -36,6 +39,7 @@ export async function POST(request: NextRequest) {
 
     const hasAgy = Boolean(findAgyBinary());
     const provider: AiProvider = body.provider || (hasAgy ? "agy" : "gemini");
+    const language: Locale = isLocale(body.language) ? body.language : "es";
 
     const commonParams = {
       bookTitle: body.bookTitle?.trim() || "Libro de Ciencia",
@@ -46,6 +50,7 @@ export async function POST(request: NextRequest) {
       narrativeStyle: body.narrativeStyle || "cuento",
       artStyle: body.artStyle || "acuarela",
       chapterLength: body.chapterLength,
+      language,
     };
 
     if (provider === "agy") {

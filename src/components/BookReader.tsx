@@ -23,11 +23,17 @@ import {
   RotateCcw,
 } from "lucide-react";
 import {
-  AGE_GROUP_META,
   type AdaptedChapter,
   type AgeGroup,
   type GlossaryTerm,
+  type Locale,
 } from "@/types/book";
+import {
+  getAgeGroupMeta,
+  getDidYouKnowSpeechPrefix,
+  getSpeechLang,
+} from "@/lib/i18n";
+import { useLocale } from "./LocaleProvider";
 import { GlossaryText } from "./GlossaryText";
 import { downloadChapterEpub } from "@/lib/epub";
 
@@ -60,6 +66,7 @@ export function BookReader({
   hasApiKey,
   onOpenApiKeyModal,
 }: BookReaderProps) {
+  const { locale, t } = useLocale();
   // pageIndex 0..pages.length-1 are story pages; pageIndex === pages.length is the Curious Questions finale
   const [pageIndex, setPageIndex] = useState(() =>
     Math.max(0, Math.min(initialPageIndex, chapter.pages.length))
@@ -158,16 +165,41 @@ export function BookReader({
     }
     if (!currentPage) return;
 
+    const speechLocale: Locale = chapter.language
+      ? chapter.language
+      : chapter.isDemo
+        ? "es"
+        : locale;
+    const speechLang = getSpeechLang(speechLocale);
+    const didYouKnowPrefix = getDidYouKnowSpeechPrefix(speechLocale);
+
     const textToRead = [
       currentPage.heading,
       ...currentPage.paragraphs,
-      currentPage.didYouKnow ? `¿Sabías qué? ${currentPage.didYouKnow}` : "",
+      currentPage.didYouKnow ? `${didYouKnowPrefix} ${currentPage.didYouKnow}` : "",
     ]
       .filter(Boolean)
       .join(". ");
 
     const utterance = new SpeechSynthesisUtterance(textToRead);
-    utterance.lang = "es-AR";
+    utterance.lang = speechLang;
+
+    const voices = window.speechSynthesis.getVoices();
+    if (voices.length > 0) {
+      const targetLower = speechLang.toLowerCase();
+      const exactVoice = voices.find(
+        (v) => v.lang.toLowerCase() === targetLower
+      );
+      const prefixVoice = voices.find((v) => {
+        const vl = v.lang.toLowerCase();
+        return vl === speechLocale || vl.startsWith(`${speechLocale}-`);
+      });
+      const chosenVoice = exactVoice || prefixVoice;
+      if (chosenVoice) {
+        utterance.voice = chosenVoice;
+      }
+    }
+
     utterance.rate = chapter.ageGroup === "5-7" ? 0.92 : 0.98;
     utterance.onend = () => setIsSpeaking(false);
     utterance.onerror = () => setIsSpeaking(false);
@@ -186,7 +218,7 @@ export function BookReader({
       await onGenerateIllustration(pageNum);
     } catch (err) {
       setIllustrateError(
-        err instanceof Error ? err.message : "No se pudo generar la ilustración."
+        err instanceof Error ? err.message : t.reader.illustrateError
       );
     }
   };
@@ -201,7 +233,7 @@ export function BookReader({
       setEpubError(
         err instanceof Error
           ? err.message
-          : "No se pudo generar el archivo EPUB."
+          : t.reader.epubError
       );
     } finally {
       setIsExportingEpub(false);
@@ -224,7 +256,7 @@ export function BookReader({
             className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-paper px-3.5 py-2 text-sm font-semibold text-ink transition hover:bg-raised"
           >
             <ArrowLeft className="h-4 w-4 text-ink-soft" />
-            Biblioteca
+            {t.reader.backToLibrary}
           </button>
           <div className="hidden sm:block">
             <p className="eyebrow-caps text-xs text-terracotta">
@@ -241,7 +273,7 @@ export function BookReader({
           <div
             className="inline-flex items-center rounded-xl border border-line bg-paper p-1"
             role="group"
-            aria-label="Cambiar edad de lectura"
+            aria-label={t.reader.switchAgeAria}
           >
             {(["5-7", "8-10", "11-13"] as AgeGroup[]).map((age) => {
               const active = chapter.ageGroup === age;
@@ -257,7 +289,7 @@ export function BookReader({
                       : "text-ink-soft hover:bg-raised hover:text-ink"
                   }`}
                 >
-                  {AGE_GROUP_META[age].shortLabel}
+                  {getAgeGroupMeta(locale, age).shortLabel}
                 </button>
               );
             })}
@@ -269,7 +301,7 @@ export function BookReader({
             className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-lumen-soft/65 px-3 py-2 text-xs font-semibold text-ink transition hover:bg-lumen-soft"
           >
             <BookMarked className="h-4 w-4 text-terracotta" />
-            Glosario ({chapter.glossary.length})
+            {t.reader.glossaryButton(chapter.glossary.length)}
           </button>
 
           {!isFinale && (
@@ -281,17 +313,17 @@ export function BookReader({
                   ? "border-sage/40 bg-sage-soft text-sage-deep"
                   : "border-line bg-paper text-ink transition hover:bg-raised"
               }`}
-              title="Escuchar esta página en voz alta"
+              title={t.reader.listenTooltip}
             >
               {isSpeaking ? (
                 <>
                   <VolumeX className="h-4 w-4" />
-                  Pausar voz
+                  {t.reader.pauseVoice}
                 </>
               ) : (
                 <>
                   <Volume2 className="h-4 w-4 text-ink-soft" />
-                  Escuchar
+                  {t.reader.listen}
                 </>
               )}
             </button>
@@ -302,7 +334,7 @@ export function BookReader({
             onClick={handleDownloadEpub}
             disabled={isExportingEpub}
             className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-paper px-3 py-2 text-xs font-semibold text-ink transition hover:bg-raised disabled:cursor-not-allowed disabled:opacity-60"
-            title="Descargar capítulo en formato EPUB para e-readers y tablets"
+            title={t.reader.downloadEpubTooltip}
             aria-busy={isExportingEpub}
           >
             {isExportingEpub ? (
@@ -311,7 +343,7 @@ export function BookReader({
               <BookDown className="h-4 w-4 text-terracotta" />
             )}
             <span className="hidden md:inline">
-              {isExportingEpub ? "Generando EPUB…" : "Descargar EPUB"}
+              {isExportingEpub ? t.reader.generatingEpub : t.reader.downloadEpub}
             </span>
           </button>
 
@@ -319,10 +351,10 @@ export function BookReader({
             type="button"
             onClick={() => window.print()}
             className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-paper px-3 py-2 text-xs font-semibold text-ink transition hover:bg-raised"
-            title="Imprimir o guardar como PDF"
+            title={t.reader.printTooltip}
           >
             <Printer className="h-4 w-4 text-ink-soft" />
-            <span className="hidden md:inline">Imprimir / PDF</span>
+            <span className="hidden md:inline">{t.reader.printPdf}</span>
           </button>
         </div>
       </div>
@@ -338,7 +370,7 @@ export function BookReader({
             type="button"
             onClick={() => setEpubError(null)}
             className="rounded-full p-1 text-wax/80 transition hover:bg-wax/10 hover:text-wax"
-            aria-label="Cerrar aviso de error"
+            aria-label={t.reader.closeErrorAria}
           >
             <X className="h-3.5 w-3.5" />
           </button>
@@ -349,7 +381,7 @@ export function BookReader({
       {isSwitchingAge && (
         <div className="no-print mb-5 flex items-center justify-center gap-3 rounded-xl border border-line-strong bg-lumen-soft/75 px-4 py-3 text-sm font-medium text-ink">
           <Loader2 className="h-4 w-4 animate-spin text-terracotta" />
-          Re-adaptando el capítulo para la nueva edad…
+          {t.reader.switchingAgeBanner}
         </div>
       )}
 
@@ -375,10 +407,10 @@ export function BookReader({
               <div className="mb-3 flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-sage-soft px-3 py-1 text-xs font-semibold text-sage-deep">
                   <Sparkles className="h-3.5 w-3.5 text-sage" />
-                  Idea científica: {currentPage.scientificConcept}
+                  {t.reader.scientificConceptPrefix} {currentPage.scientificConcept}
                 </span>
                 <span className="font-storybook oldstyle-nums text-xs font-medium text-ink-soft">
-                  Página {currentPage.pageNumber} de {chapter.pages.length}
+                  {t.reader.pageOf(currentPage.pageNumber, chapter.pages.length)}
                 </span>
               </div>
 
@@ -389,10 +421,10 @@ export function BookReader({
                     <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-paper via-raised to-lumen-soft/50 p-6 text-center">
                       <Loader2 className="h-9 w-9 animate-spin text-terracotta" />
                       <p className="font-storybook text-base font-semibold text-ink">
-                        Pintando ilustración con IA… ({elapsedSec}s)
+                        {t.reader.paintingAi(elapsedSec)}
                       </p>
                       <p className="max-w-xs text-xs text-ink-soft">
-                        Suele tardar entre 30 y 50 segundos por página con agy CLI. Podés ir leyendo mientras se dibuja.
+                        {t.reader.paintingHint}
                       </p>
                     </div>
                   ) : currentPage.illustrationUrl ? (
@@ -401,9 +433,7 @@ export function BookReader({
                       src={currentPage.illustrationUrl}
                       alt={currentPage.illustrationCaption}
                       onError={() =>
-                        setIllustrateError(
-                          "La imagen generada llegó con un formato inválido. Probá tocar 'Regenerar ilustración'."
-                        )
+                        setIllustrateError(t.reader.invalidImageError)
                       }
                       className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.015]"
                     />
@@ -413,7 +443,7 @@ export function BookReader({
                         <Wand2 className="h-6 w-6" />
                       </div>
                       <p className="font-storybook text-base font-semibold text-ink">
-                        Ilustración lista para crear
+                        {t.reader.illustrationReady}
                       </p>
                       <p className="max-w-xs text-xs text-ink-soft">
                         {currentPage.illustrationCaption}
@@ -426,7 +456,7 @@ export function BookReader({
                         className="btn-ink-primary mt-1 inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold"
                       >
                         <Sparkles className="h-3.5 w-3.5" />
-                        Ilustrar con IA
+                        {t.reader.illustrateWithAi}
                       </button>
                     </div>
                   )}
@@ -441,12 +471,12 @@ export function BookReader({
                         handleIllustrateClick(currentPage.pageNumber)
                       }
                       className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-xl bg-ink/80 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-xs transition hover:bg-ink"
-                      title="Generar una nueva ilustración con IA"
+                      title={t.reader.regenerateTooltip}
                     >
                       <Wand2 className="h-3.5 w-3.5" />
                       {chapter.isDemo
-                        ? "Re-ilustrar con IA"
-                        : "Regenerar ilustración"}
+                        ? t.reader.reillustrateAi
+                        : t.reader.regenerateIllustration}
                     </button>
                   )}
               </div>
@@ -475,11 +505,11 @@ export function BookReader({
               <div>
                 <div className="mb-3 flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-lumen-soft/80 px-3 py-1 text-xs font-semibold text-ink">
-                    {AGE_GROUP_META[chapter.ageGroup].badge} (
-                    {AGE_GROUP_META[chapter.ageGroup].shortLabel})
+                    {getAgeGroupMeta(locale, chapter.ageGroup).badge} (
+                    {getAgeGroupMeta(locale, chapter.ageGroup).shortLabel})
                   </span>
                   <span className="text-xs font-medium text-ink-soft">
-                    Tocá las palabras iluminadas
+                    {t.reader.tapHighlightedWords}
                   </span>
                 </div>
 
@@ -514,7 +544,7 @@ export function BookReader({
                         <span className="text-2xl">{activeTerm.emoji}</span>
                         <div>
                           <p className="eyebrow-caps text-xs text-terracotta">
-                            Palabra científica
+                            {t.reader.scientificWordEyebrow}
                           </p>
                           <h3 className="font-storybook text-lg font-semibold capitalize text-ink">
                             {activeTerm.term}
@@ -525,7 +555,7 @@ export function BookReader({
                         type="button"
                         onClick={() => setActiveTerm(null)}
                         className="rounded-full p-1 text-ink-soft transition hover:bg-raised hover:text-ink"
-                        aria-label="Cerrar definición"
+                        aria-label={t.reader.closeDefinitionAria}
                       >
                         <X className="h-4 w-4" />
                       </button>
@@ -534,7 +564,9 @@ export function BookReader({
                       {activeTerm.simpleDefinition}
                     </p>
                     <p className="mt-2.5 rounded-lg bg-paper px-3 py-2 text-xs text-ink-soft">
-                      <strong className="font-semibold text-ink">Ejemplo:</strong>{" "}
+                      <strong className="font-semibold text-ink">
+                        {t.reader.examplePrefix}
+                      </strong>{" "}
                       {activeTerm.example}
                     </p>
                   </div>
@@ -550,7 +582,7 @@ export function BookReader({
                     </div>
                     <div>
                       <p className="eyebrow-caps text-xs text-sage-deep">
-                        ¿Sabías qué?
+                        {t.reader.didYouKnow}
                       </p>
                       <p className="mt-1 text-sm leading-relaxed text-ink">
                         {currentPage.didYouKnow}
@@ -570,10 +602,10 @@ export function BookReader({
                 <div>
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-lumen-soft px-3 py-1 text-xs font-semibold text-ink">
                     <MessageCircleQuestion className="h-3.5 w-3.5 text-terracotta" />
-                    Desafío de pequeños científicos
+                    {t.reader.challengeBadge}
                   </span>
                   <h2 className="font-storybook mt-2 text-2xl font-semibold tracking-[-0.015em] text-ink">
-                    Preguntas curiosas
+                    {t.reader.curiousQuestionsTitle}
                   </h2>
                 </div>
                 {answeredCount > 0 && (
@@ -583,7 +615,7 @@ export function BookReader({
                     className="inline-flex items-center gap-1 rounded-xl border border-line bg-page px-2.5 py-1.5 text-xs font-semibold text-ink-soft transition hover:bg-raised hover:text-ink"
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
-                    Reintentar
+                    {t.reader.retry}
                   </button>
                 )}
               </div>
@@ -670,12 +702,15 @@ export function BookReader({
                 {/* Score Card */}
                 <div className="rounded-[1.25rem] border border-line bg-gradient-to-br from-lumen-soft/75 via-paper to-raised/60 p-6">
                   <p className="eyebrow-caps text-xs text-terracotta">
-                    ¡Capítulo completado!
+                    {t.reader.chapterCompleted}
                   </p>
                   <h3 className="font-storybook mt-1 text-2xl font-semibold tracking-[-0.015em] text-ink">
                     {answeredCount === chapter.questions.length
-                      ? `¡Lograste ${correctCount} de ${chapter.questions.length} respuestas!`
-                      : "Probá responder las preguntas curiosas"}
+                      ? t.reader.scoreResult(
+                          correctCount,
+                          chapter.questions.length
+                        )
+                      : t.reader.tryQuestionsPrompt}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-soft">
                     {chapter.summary}
@@ -687,7 +722,7 @@ export function BookReader({
                   <div className="flex items-center gap-2 text-slate-warm-ink">
                     <MessageCircleHeart className="h-4 w-4" />
                     <span className="eyebrow-caps text-xs">
-                      Para charlar en familia
+                      {t.reader.familyDiscussionTitle}
                     </span>
                   </div>
                   <p className="font-storybook mt-2.5 text-lg font-normal italic leading-relaxed text-ink">
@@ -698,7 +733,7 @@ export function BookReader({
                 {/* Mini Glossary Recap */}
                 <div>
                   <h4 className="eyebrow-caps mb-3 text-xs text-ink-soft">
-                    Palabras científicas que aprendiste hoy
+                    {t.reader.learnedWordsTitle}
                   </h4>
                   <div className="flex flex-wrap gap-2">
                     {chapter.glossary.map((g) => (
@@ -723,14 +758,14 @@ export function BookReader({
                   className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-paper px-4 py-2.5 text-sm font-semibold text-ink transition hover:bg-raised"
                 >
                   <BookOpen className="h-4 w-4 text-ink-soft" />
-                  Volver a leer desde el inicio
+                  {t.reader.readAgain}
                 </button>
                 <button
                   type="button"
                   onClick={onBack}
                   className="btn-ink-primary rounded-xl px-5 py-2.5 text-sm font-semibold"
                 >
-                  Explorar más capítulos
+                  {t.reader.exploreMoreChapters}
                 </button>
               </div>
             </div>
@@ -747,7 +782,7 @@ export function BookReader({
           className="inline-flex items-center gap-2 rounded-xl border border-line bg-page px-5 py-3 text-sm font-semibold text-ink shadow-[var(--shadow-paper)] transition hover:bg-raised disabled:cursor-not-allowed disabled:opacity-40"
         >
           <ChevronLeft className="h-4 w-4" />
-          Página anterior
+          {t.reader.previousPage}
         </button>
 
         {/* Page Pips */}
@@ -762,7 +797,7 @@ export function BookReader({
                   ? "bg-terracotta text-white shadow-xs"
                   : "border border-line bg-page text-ink-soft hover:bg-raised hover:text-ink"
               }`}
-              title={`Ir a página ${p.pageNumber}: ${p.heading}`}
+              title={t.reader.goToPageTooltip(p.pageNumber, p.heading)}
             >
               {p.pageNumber}
             </button>
@@ -777,7 +812,7 @@ export function BookReader({
             }`}
           >
             <MessageCircleQuestion className="h-3.5 w-3.5" />
-            Preguntas
+            {t.reader.questionsTab}
           </button>
         </div>
 
@@ -788,8 +823,8 @@ export function BookReader({
           className="btn-ink-primary inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-40"
         >
           {pageIndex === chapter.pages.length - 1
-            ? "Ir a preguntas"
-            : "Siguiente página"}
+            ? t.reader.goToQuestions
+            : t.reader.nextPage}
           <ChevronRight className="h-4 w-4" />
         </button>
       </div>
@@ -801,17 +836,17 @@ export function BookReader({
             <div className="flex items-center justify-between border-b border-line px-6 py-4">
               <div>
                 <p className="eyebrow-caps text-xs text-terracotta">
-                  Diccionario del capítulo
+                  {t.reader.chapterDictionaryEyebrow}
                 </p>
                 <h2 className="font-storybook text-xl font-semibold text-ink">
-                  Glosario simple
+                  {t.reader.simpleGlossaryTitle}
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={() => setGlossaryDrawerOpen(false)}
                 className="rounded-full p-2 text-ink-soft transition hover:bg-raised hover:text-ink"
-                aria-label="Cerrar glosario"
+                aria-label={t.reader.closeGlossaryAria}
               >
                 <X className="h-5 w-5" />
               </button>
@@ -832,7 +867,9 @@ export function BookReader({
                     {item.simpleDefinition}
                   </p>
                   <p className="mt-2 rounded-lg bg-page px-3 py-2 text-xs text-ink-soft">
-                    <strong className="font-semibold text-ink">Ejemplo:</strong>{" "}
+                    <strong className="font-semibold text-ink">
+                      {t.reader.examplePrefix}
+                    </strong>{" "}
                     {item.example}
                   </p>
                 </div>
@@ -846,20 +883,24 @@ export function BookReader({
       <div className="print-only space-y-8 text-stone-900">
         <div className="print-break border-b-2 border-stone-300 pb-6">
           <p className="text-sm uppercase tracking-widest text-stone-500">
-            Lumen · Adaptación para {AGE_GROUP_META[chapter.ageGroup].label}
+            {t.reader.printAdaptationFor(
+              getAgeGroupMeta(locale, chapter.ageGroup).label
+            )}
           </p>
           <h1 className="font-storybook mt-2 text-3xl font-bold">
             {chapter.bookTitle}
           </h1>
           <p className="text-lg text-stone-700">{chapter.chapterTitle}</p>
-          <p className="mt-1 text-sm text-stone-500">Basado en {chapter.author}</p>
+          <p className="mt-1 text-sm text-stone-500">
+            {t.reader.printBasedOn(chapter.author)}
+          </p>
           <p className="mt-4 text-base">{chapter.summary}</p>
         </div>
 
         {chapter.pages.map((p) => (
           <div key={p.pageNumber} className="print-break space-y-4 py-4">
             <p className="text-xs font-bold uppercase text-stone-500">
-              Página {p.pageNumber} · {p.scientificConcept}
+              {t.reader.printPagePrefix(p.pageNumber)} · {p.scientificConcept}
             </p>
             <h2 className="font-storybook text-2xl font-bold">{p.heading}</h2>
             {p.illustrationUrl && (
@@ -877,24 +918,29 @@ export function BookReader({
             ))}
             {p.didYouKnow && (
               <p className="rounded-xl border border-stone-300 p-3 text-sm">
-                <strong>¿Sabías qué?</strong> {p.didYouKnow}
+                <strong>{t.reader.didYouKnow}</strong> {p.didYouKnow}
               </p>
             )}
           </div>
         ))}
 
         <div className="space-y-4 pt-4">
-          <h2 className="font-storybook text-2xl font-bold">Glosario simple</h2>
+          <h2 className="font-storybook text-2xl font-bold">
+            {t.reader.simpleGlossaryTitle}
+          </h2>
           {chapter.glossary.map((g) => (
             <p key={g.term} className="text-sm">
               <strong>
                 {g.emoji} {g.term}:
               </strong>{" "}
-              {g.simpleDefinition} <em>(Ej.: {g.example})</em>
+              {g.simpleDefinition}{" "}
+              <em>
+                ({t.reader.printExampleAbbr} {g.example})
+              </em>
             </p>
           ))}
           <h2 className="font-storybook pt-4 text-2xl font-bold">
-            Para charlar en familia
+            {t.reader.familyDiscussionTitle}
           </h2>
           <p className="text-base italic">“{chapter.familyDiscussion}”</p>
         </div>
