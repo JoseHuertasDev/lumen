@@ -1,0 +1,38 @@
+# Configuración para desplegar Lumen en Fly.io (https://fly.io)
+# 1. Instalá flyctl y corré `fly auth login`
+# 2. Corré `fly launch --copy-config` (te va a proponer un nombre único para tu instancia)
+# 3. Por defecto se despliega en modo 100% BYOK seguro (sin GEMINI_API_KEY en el servidor).
+#    Ver guía paso a paso en docs/SELF_HOSTING.md.
+
+app = "lumen-comunidad"
+# Región inicial sugerida para Latinoamérica (São Paulo).
+# Podés cambiarla por la más cercana a tus lectores (ej: "scl", "bog", "iad", "mad").
+primary_region = "gru"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  NODE_ENV = "production"
+  PORT = "3456"
+  HOSTNAME = "0.0.0.0"
+
+[http_service]
+  internal_port = 3456
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "15s"
+    method = "GET"
+    path = "/api/status"
+
+[[vm]]
+  memory = "512mb"
+  cpu_kind = "shared"
+  cpus = 1

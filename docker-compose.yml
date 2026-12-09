@@ -1,0 +1,49 @@
+# ==============================================================================
+# Lumen — Despliegue en 1 comando con Docker Compose
+# ==============================================================================
+#
+# Cómo encender Lumen:
+#   docker compose up -d --build
+#
+# Luego abrí en tu navegador:
+#   http://localhost:3456
+#
+# Cómo ver los registros (logs):
+#   docker compose logs -f
+#
+# Cómo apagar Lumen:
+#   docker compose down
+#
+# ¿El puerto 3456 está ocupado? Usá otro sin editar este archivo:
+#   LUMEN_PORT=8080 docker compose up -d --build
+#
+# Seguridad por defecto (100% BYOK):
+#   GEMINI_API_KEY queda vacía por defecto. Así el servidor nunca genera costos:
+#   los clásicos incluidos se leen gratis y quien quiera adaptar libros nuevos
+#   pega su propia clave en el navegador.
+#   Si querés usar una clave compartida para una escuela o biblioteca, leé antes
+#   las recomendaciones de protección en docs/SELF_HOSTING.md.
+
+services:
+  lumen:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: lumen:local
+    container_name: lumen
+    restart: unless-stopped
+    ports:
+      - "${LUMEN_PORT:-3456}:3456"
+    environment:
+      NODE_ENV: production
+      PORT: "3456"
+      HOSTNAME: "0.0.0.0"
+      # Por defecto vacío -> modo 100% BYOK seguro.
+      # Solo se activa clave compartida si la definís explícitamente en tu entorno o archivo .env.
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3456/api/status >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
